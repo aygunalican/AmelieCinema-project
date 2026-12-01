@@ -13,18 +13,18 @@ import type { UiKey } from "../lib/ui";
 
 const LINES: UiKey[] = ["heroL1", "heroL2", "heroL3", "heroL4", "heroL5", "heroL6"];
 
-export default function Hero({ onClose }: HeroProps) {
+export default function Hero(_props: HeroProps) {
   const [line, setLine] = useState(0);
 const t = useT()
 
 
-  useEffect(() => {
-    const t = window.setInterval(
-      () => setLine((l) => (l + 1) % LINES.length),
-      3800
-    );
-    return () => window.clearInterval(t);
-  }, []);
+useEffect(() => {
+  const id = window.setInterval(
+    () => setLine((l) => (l + 1) % LINES.length),
+    3800
+  );
+  return () => window.clearInterval(id);
+}, []);
 
   return (
     <section className="hero">

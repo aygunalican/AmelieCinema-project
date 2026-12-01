@@ -4,7 +4,7 @@ import { fetchNowShowing } from '../lib/api'
 import { useQuery } from '../lib/useQuery'
 import { useLang } from '../store/LangContext'
 import { toFilm } from '../lib/mappers'
-import { t, useT } from '../lib/ui'
+import { useT } from '../lib/ui'
 
 export default function NowShowing() {
   const { lang } = useLang()

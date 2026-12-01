@@ -4,7 +4,6 @@ import Hero from "../components/Hero";
 import Marquee from "../components/Marquee";
 import Features from "../components/Features";
 import ComingSoon from "../components/ComingSoon";
-import CinemaMarquee from "../components/CinemaMarquee";
 import ClapperboardFAB from "../components/ClapperBoard";
 import NowShowing from "../components/NowShowing";
 export default function Home() {

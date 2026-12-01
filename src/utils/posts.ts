@@ -21,7 +21,7 @@ export interface Post {
 
 
 export const POST_FIELDS =
-  'id,title,title_az,headline,headline_az,caption,caption_az,excerpt,excerpt_az,body,body_az,date,image,color,ink,cta_to,cta_label,cta_label_az'
+  'id,title,title_az,headline,headline_az,caption,caption_az,excerpt,excerpt_az,body,body_az,date,image,color,ink,cta_to,cta_label,cta_label_az,category'
 
 
 export function toPost(r: Record<string, any>, lang: string): BlogPost {
@@ -42,5 +42,6 @@ export function toPost(r: Record<string, any>, lang: string): BlogPost {
     image: r.image ?? '',
     ctaTo: r.cta_to ?? '/tickets',
     ctaLabel: tr(r, 'cta_label', lang) || 'Get tickets',
+    category: r.category ?? '',
   }
 }
