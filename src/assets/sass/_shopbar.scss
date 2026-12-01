@@ -1,0 +1,62 @@
+.shopbar {
+  position: absolute;
+  top: 12px;
+  right: 80px; // Account-un solunda, bir-birinə yaxın
+  z-index: 250;
+  display: flex;
+  align-items: center;
+  pointer-events: auto;
+}
+
+.shopbar__item {
+  --fit: contain;
+  --zoom: 1;
+  position: relative;
+  display: block;
+  width: 46px;
+  height: 52px;
+
+
+  &--star { --fit: contain; --zoom: 1; }
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: var(--fit);
+    pointer-events: none;
+    transform: scale(var(--zoom));
+    filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.6));
+    transition: transform 0.3s ease;
+  }
+  &:hover img { transform: scale(calc(var(--zoom) * 1.1)) rotate(-4deg); }
+
+  b {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 9px;
+    font: 700 11px/1 'Courier New', monospace;
+    color: #fff;
+    background: #d4251c;
+    box-shadow: 0 0 0 2px rgba(10, 9, 5, 0.85);
+  }
+}
+
+@media (max-width: 1150px) {
+  .shopbar { top: 114px; right: 62px; }
+  .shopbar__item { width: 40px; height: 46px; }
+}
+
+@media (min-width: 1151px) {
+  body:has(.acct__link--in) .shopbar {
+    right: 215px;   // çərçivə genişləndiyi üçün sola çəkildi
+    top: 26px;      // ulduz/səbət halqanın mərkəzi ilə eyni xəttdə
+  }
+}

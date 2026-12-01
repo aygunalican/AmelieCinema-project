@@ -1,0 +1,31 @@
+
+@mixin card-grid($w, $gap-y: 48px, $gap-x: 36px) {
+  --w: #{$w};
+  --z: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, $w);
+  justify-content: center;
+  gap: $gap-y $gap-x;
+
+  > * { zoom: var(--z); }
+
+
+  @media (max-width: 900px) {
+    --z: 0.7;
+    grid-template-columns: repeat(3, calc(var(--w) * var(--z)));
+    gap: 28px 16px;
+  }
+  @media (max-width: 700px) {
+    --z: 0.85;
+    grid-template-columns: repeat(2, calc(var(--w) * var(--z)));
+    gap: 28px 20px;
+  }
+  @media (max-width: 520px) {
+    --z: 0.56;
+    gap: 22px 12px;
+  }
+  @media (max-width: 380px) {
+    --z: 0.5;
+    gap: 18px 10px;
+  }
+}

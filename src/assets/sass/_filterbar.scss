@@ -1,0 +1,174 @@
+$ink: #2a1d10;
+$paper: #f3e8cf;
+$paper-2: #e9d9b5;
+$red: #c8281c;
+$gold: #ffa312;
+
+.fbar {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  margin: 0 0 44px;
+  color: $ink;
+  background:
+    repeating-linear-gradient(0deg, rgba(120, 85, 30, 0.05) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, $paper, $paper-2);
+  border-radius: 6px;
+  // sol və sağ yarımdairə kəsikləri
+  -webkit-mask:
+    radial-gradient(circle 13px at 0 50%, transparent 97%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 13px at 100% 50%, transparent 97%, #000) right / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle 13px at 0 50%, transparent 97%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 13px at 100% 50%, transparent 97%, #000) right / 51% 100% no-repeat;
+
+  // daxili qırmızı-qızılı çərçivə xətti
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border: 1.5px solid rgba($red, 0.55);
+    border-radius: 3px;
+    pointer-events: none;
+  }
+}
+
+// ─── əsas hissə: janr / tag çipləri ───
+.fbar__chips {
+  flex: 1 1 420px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 28px;
+}
+
+.fbar__chip {
+  padding: 7px 14px 6px;
+  font: 400 16px/1 'Bebas Neue', sans-serif;
+  letter-spacing: 2.4px;
+  text-transform: uppercase;
+  color: $ink;
+  background: transparent;
+  border: 1.5px dashed rgba($ink, 0.45);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: transform 0.2s, color 0.2s, background 0.2s, border-color 0.2s;
+
+  &:hover {
+    border-color: $red;
+    color: $red;
+    transform: translateY(-1px) rotate(-1deg);
+  }
+
+  // seçilmiş çip: qırmızı möhür kimi
+  &.is-on {
+    color: #fff6e0;
+    background: $red;
+    border: 1.5px solid darken($red, 10%);
+    transform: rotate(-2deg);
+    box-shadow: 0 2px 0 darken($red, 18%), inset 0 0 0 2px rgba(255, 246, 224, 0.35);
+  }
+}
+
+// ─── stub: say + sıralama ───
+.fbar__right {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 30px 20px 34px;
+  margin-left: auto;
+  border-left: 2px dashed rgba($ink, 0.4);   // cırma xətti
+
+  // cırma xəttinin başında və sonunda yarımdairə kəsikləri
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    left: -11px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #0a0905;
+  }
+  &::before { top: -10px; }
+  &::after { bottom: -10px; }
+}
+
+.fbar__count {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+  height: auto;
+  padding: 0;
+  font: 400 30px/1 'Bebas Neue', sans-serif;
+  letter-spacing: 1px;
+  color: $red;
+  background: none;
+  border-radius: 0;
+
+  &::before {
+    content: '№';
+    font: 700 13px/1 'Courier New', monospace;
+    color: rgba($ink, 0.6);
+  }
+}
+
+.fbar__sort {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  span {
+    font: 700 22px/1 'Caveat', cursive;
+    color: rgba($ink, 0.75);
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  select {
+    padding: 8px 32px 7px 12px;
+    font: 400 16px/1 'Bebas Neue', sans-serif;
+    letter-spacing: 2px;
+    color: $ink;
+    background: rgba(255, 255, 255, 0.45);
+    border: 1.5px solid rgba($ink, 0.55);
+    border-radius: 2px;
+    cursor: pointer;
+    outline: none;
+
+    &:focus {
+      border-color: $red;
+      box-shadow: 0 0 0 2px rgba($red, 0.25);
+    }
+
+    option { background: $paper; color: $ink; }
+  }
+}
+
+// ─── mobil: cırma xətti üfüqi olur ───
+@media (max-width: 768px) {
+  .fbar {
+    -webkit-mask:
+      radial-gradient(circle 11px at 0 var(--cut, 62%), transparent 97%, #000) left / 51% 100% no-repeat,
+      radial-gradient(circle 11px at 100% var(--cut, 62%), transparent 97%, #000) right / 51% 100% no-repeat;
+    mask:
+      radial-gradient(circle 11px at 0 var(--cut, 62%), transparent 97%, #000) left / 51% 100% no-repeat,
+      radial-gradient(circle 11px at 100% var(--cut, 62%), transparent 97%, #000) right / 51% 100% no-repeat;
+  }
+  .fbar__chips { padding: 16px 18px 14px; }
+  .fbar__right {
+    width: 100%;
+    justify-content: space-between;
+    margin-left: 0;
+    padding: 14px 18px 16px;
+    border-left: 0;
+    border-top: 2px dashed rgba($ink, 0.4);
+
+    &::before,
+    &::after { display: none; }
+  }
+}

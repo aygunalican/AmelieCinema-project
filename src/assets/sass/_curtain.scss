@@ -1,0 +1,353 @@
+// Giriş ekranı: çox tünd bordo pərdə, kursoru izləyən ürək formalı işıq, vintage dənə.
+// Şriftlər: Pinyon Script (bəzəkli cursive), Abril Fatface (qalın serif, "cinema"), Cormorant (kiçik yazılar).
+@import url("https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Abril+Fatface&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap");
+
+$ink: #0d0103;             // yazının əsas rəngi (qara)
+$ink-deep: #000000;        // extrude kölgə
+$hi: rgba(255, 150, 140, 0.5); // sol-yuxarı nazik açıq kənar (qaranlıqda itməsin)
+$skip: #e6d8bc;
+
+// pərdə açılışı: bir hərəkət, yumşaq sürətlənib yavaşlayır
+$ease-open: cubic-bezier(0.5, 0, 0.2, 1);
+$open-time: 3s;
+
+// toz zərrəciklərinin sahəsi
+$spot: 60vmin;
+
+// film dənəsi (SVG noise, kontrastlı)
+$grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/><feColorMatrix type='matrix' values='2 0 0 0 -0.5 0 2 0 0 -0.5 0 0 2 0 -0.5 0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+
+.ci-stage {
+  --ci-script: "Pinyon Script", "Snell Roundhand", cursive;
+  --ci-display: "Abril Fatface", "Didot", Georgia, serif;
+  --ci-text: "Cormorant Garamond", Georgia, serif;
+
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow: hidden;
+  background-color: #120305;
+  color: $ink;
+  font-family: var(--ci-text);
+  transition: opacity 1s ease, background-color 0.3s ease;
+
+  &.idle { cursor: pointer; }
+  &.revealed { background-color: transparent; }
+  &.fade { opacity: 0; pointer-events: none; }
+  &:focus-visible { outline: 1px solid rgba(230, 216, 188, 0.4); outline-offset: -10px; }
+
+  // köhnə film tonu (vinyet). Yalnız giriş ekranında var, klikdən sonra dərhal solur,
+  // beləcə altdakı saytı qaraltmır.
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 31;
+    pointer-events: none;
+    background: radial-gradient(ellipse at center, rgba(255, 225, 180, 0.04) 0%, rgba(30, 10, 6, 0.35) 100%);
+    mix-blend-mode: multiply;
+    opacity: 1;
+    transition: opacity 0.4s ease;
+  }
+  &:not(.idle)::after { opacity: 0; }
+}
+
+// pərdənin arxasında oynayan video
+.ci-video-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 1s ease;
+  &.show { opacity: 1; }
+}
+.ci-video { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+// pərdənin özü real video olanda
+.ci-cv {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.ci-stage.vid .ci-pool,
+.ci-stage.vid .ci-dust { display: none; }
+
+// ─── kodla çəkilən pərdə ────────────────
+.ci-half {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  z-index: 10;
+  will-change: scale, translate;
+  transition: scale $open-time $ease-open, translate $open-time $ease-open 0.15s;
+
+  &.left  { left: 0;  transform-origin: 0 0; }
+  &.right { right: 0; transform-origin: 100% 0; }
+
+  &.left.open  { scale: 0.1 1; translate: -14% 0; }
+  &.right.open { scale: 0.1 1; translate: 14% 0; }
+
+  // yığılan qumaş tündləşir
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    background: #0a0103;
+    opacity: 0;
+    transition: opacity $open-time ease;
+    pointer-events: none;
+  }
+  &.open::before { opacity: 0.35; }
+
+  // mərkəzdə iki yarının birləşdiyi yerin kölgəsi
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 5%;
+    z-index: 2;
+    pointer-events: none;
+  }
+  &.left::after  { right: 0; background: linear-gradient(to left,  rgba(4,0,2,.45), transparent); }
+  &.right::after { left: 0;  background: linear-gradient(to right, rgba(4,0,2,.45), transparent); }
+}
+
+.ci-cloth {
+  position: absolute;
+  inset: 0;
+  overflow: hidden; // pərdənin içindəki dənə kənara çıxmasın
+  transform-origin: 50% 0;
+  // toxuma yüklənənə qədər görünən çox tünd bordo fon
+  background: repeating-linear-gradient(90deg, #22080e 0 38px, #3a1019 38px 70px, #2a0b13 70px 110px);
+  animation: ci-sway 9s ease-in-out infinite alternate;
+
+  // tavandan asılma və döşəməyə düşmə kölgəsi
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(to bottom, rgba(6,0,1,.45) 0%, rgba(6,0,1,.05) 20%, rgba(0,0,0,0) 38%, rgba(0,0,0,0) 80%, rgba(6,0,1,.35) 100%);
+  }
+}
+.ci-half.right .ci-cloth { animation-delay: -3s; }
+.ci-half.left.open  .ci-cloth { animation: ci-lag-left $open-time ease-in-out both; }
+.ci-half.right.open .ci-cloth { animation: ci-lag-right $open-time ease-in-out both; }
+
+.ci-tex {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  background-image: var(--tex, none);
+  background-size: var(--tex-size, 100% 100%);
+  background-position: var(--tex-pos, 0 0);
+  &.ready { opacity: 1; }
+}
+
+// pərdənin öz dənəsi: pərdə ilə birlikdə hərəkət edir, saytın üstünə çıxmır
+.ci-cgrain {
+  position: absolute;
+  inset: -30%;
+  z-index: 1;
+  pointer-events: none;
+  background-image: $grain;
+  opacity: 0.5;
+  mix-blend-mode: overlay;
+  animation: ci-grain 0.7s steps(8) infinite;
+}
+
+@keyframes ci-sway {
+  from { transform: skewX(-0.15deg); }
+  to   { transform: skewX(0.15deg); }
+}
+@keyframes ci-lag-left {
+  0%   { transform: skewX(0); }
+  45%  { transform: skewX(2.2deg); }
+  100% { transform: skewX(0); }
+}
+@keyframes ci-lag-right {
+  0%   { transform: skewX(0); }
+  45%  { transform: skewX(-2.2deg); }
+  100% { transform: skewX(0); }
+}
+
+// ─── qaranlıq qat + ürək formalı işıq (SVG, TSX-də) ────────────────
+.ci-pool {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  pointer-events: none;
+  transition: opacity 0.7s ease;
+  &.off { opacity: 0; }
+}
+
+.ci-dust {
+  position: absolute;
+  left: calc(50% - #{$spot} * 0.6);
+  right: calc(50% - #{$spot} * 0.6);
+  top: 18%;
+  bottom: 18%;
+  z-index: 13;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+  &.off { opacity: 0; }
+}
+
+.ci-mote {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: #f0dcc0;
+  filter: blur(0.8px);
+  opacity: 0;
+  animation: ci-mote var(--d) linear var(--dl) infinite;
+}
+
+@keyframes ci-mote {
+  0%   { opacity: 0; transform: translate(0, 0); }
+  15%  { opacity: var(--o); }
+  85%  { opacity: var(--o); }
+  100% { opacity: 0; transform: translate(var(--dx), -90px); }
+}
+
+// ─── yazı: qara, 3D extrude kölgə ────────────────
+.ci-title {
+  position: absolute;
+  inset: 0;
+  z-index: 14;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  transition: opacity 0.6s ease, transform 1.2s ease;
+  &.off { opacity: 0; transform: scale(1.03); }
+}
+
+.ci-title-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transform: translateY(-1%);
+}
+
+.ci-kicker {
+  font-family: var(--ci-text);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(17px, 3.4vmin, 32px);
+  letter-spacing: 0.12em;
+  color: $ink;
+  text-shadow: -1px -1px 0 $hi, 1px 1px 0 $ink-deep, 2px 2px 0 $ink-deep, 3px 4px 8px rgba(0, 0, 0, 0.5);
+}
+
+// bəzəkli cursive: qara, sağa-aşağıya qalın extrude, sol-yuxarıda nazik açıq kənar
+.ci-name {
+  font-family: var(--ci-script);
+  font-weight: 400;
+  font-size: clamp(66px, 21vmin, 240px);
+  line-height: 1.05;
+  margin: 0.02em 0 0;
+  color: $ink;
+  -webkit-text-stroke: 0.8px $ink;
+  transform: rotate(-2deg);
+  text-shadow:
+    -1px -1px 0 $hi,
+    1px 1px 0 $ink-deep,
+    2px 2px 0 $ink-deep,
+    3px 3px 0 $ink-deep,
+    4px 4px 0 $ink-deep,
+    5px 5px 0 $ink-deep,
+    6px 6px 0 $ink-deep,
+    7px 7px 0 $ink-deep,
+    8px 8px 0 $ink-deep,
+    9px 9px 0 $ink-deep,
+    12px 16px 22px rgba(0, 0, 0, 0.6);
+}
+
+// qalın serif, kiçik hərflər, yanlarda ✦
+.ci-sub {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  font-family: var(--ci-display);
+  font-weight: 400;
+  font-size: clamp(25px, 7.6vmin, 86px);
+  letter-spacing: 0.03em;
+  line-height: 1;
+  color: $ink;
+  text-shadow:
+    -1px -1px 0 $hi,
+    1px 1px 0 $ink-deep,
+    2px 2px 0 $ink-deep,
+    3px 3px 0 $ink-deep,
+    4px 4px 0 $ink-deep,
+    5px 5px 0 $ink-deep,
+    8px 11px 16px rgba(0, 0, 0, 0.55);
+
+  i {
+    font-style: normal;
+    font-size: 0.45em;
+    transform: translateY(-0.05em);
+  }
+}
+
+// ─── ümumi film dənəsi: yalnız giriş ekranında ────────────────
+.ci-grain {
+  position: absolute;
+  inset: -50%;
+  z-index: 30;
+  pointer-events: none;
+  background-image: $grain;
+  opacity: 0.45;
+  mix-blend-mode: overlay;
+  animation: ci-grain 0.7s steps(8) infinite;
+  transition: opacity 0.4s ease;
+  &.off { opacity: 0; }
+}
+
+@keyframes ci-grain {
+  0%   { transform: translate(0, 0); }
+  12%  { transform: translate(-5%, -8%); }
+  25%  { transform: translate(7%, 3%); }
+  37%  { transform: translate(-3%, 9%); }
+  50%  { transform: translate(8%, -6%); }
+  62%  { transform: translate(-9%, 2%); }
+  75%  { transform: translate(4%, 7%); }
+  87%  { transform: translate(-6%, -3%); }
+  100% { transform: translate(0, 0); }
+}
+
+.ci-skip {
+  position: absolute;
+  right: 28px;
+  bottom: 24px;
+  z-index: 40;
+  background: none;
+  border: 0;
+  color: $skip;
+  font-family: var(--ci-text);
+  font-style: italic;
+  font-size: 16px;
+  letter-spacing: 0.05em;
+  opacity: 0.7;
+  cursor: pointer;
+  transition: opacity 0.25s;
+  &:hover { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ci-grain, .ci-cgrain, .ci-mote, .ci-cloth { animation: none; }
+}

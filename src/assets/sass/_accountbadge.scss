@@ -1,0 +1,87 @@
+$f-title: 'Bebas Neue', sans-serif;
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&display=swap');
+
+.navbar { pointer-events: none; }
+.navbar .nav-arrow { pointer-events: auto; }
+
+.acct {
+  position: absolute;
+  top:  14px;
+  right: 22px;
+  z-index: 250;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  &__link {
+    display: block;
+    width: 56px;
+    transition: transform 0.3s ease;
+
+    img {
+      display: block;
+      width: 90%;
+      max-width: none;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.6));
+    }
+    &:hover { transform: translateY(-3px) rotate(-3deg); }
+  }
+
+  &__out {
+    margin-top: 2px;
+    padding: 0;
+    border: 0;
+    cursor: pointer;
+    background: transparent;
+    font-family: $f-title;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(245, 237, 214, 0.65);
+    &:hover { color: var(--gold-light, #e6cb7a); }
+  }
+}
+
+@media (max-width: 1150px) {
+  .acct { top: 112px; right: 12px; }
+  .acct__link { width: 44px; }
+}
+
+a.nav-cta { display: inline-block; text-decoration: none; }
+
+
+.acct__link--in {
+  width: auto;
+}
+
+.acct__crest {
+  position: relative;
+  display: block;
+  width: 150px;                 
+  container-type: inline-size;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  b {
+    position: absolute;
+    left: 50%;
+    top: 43%;                   // halqanın mərkəzi (şəklə görə)
+    transform: translate(-50%, -50%);
+    font-family: 'Cinzel Decorative', 'Playfair Display', Georgia, serif;
+    font-weight: 700;
+    font-size: 15cqw;           // əvvəl 26cqw idi, halqadan çıxırdı
+    line-height: 1;
+    background: linear-gradient(180deg, #fff3b0 0%, #e8b84a 35%, #b8741a 65%, #f5d37a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.6));
+    pointer-events: none;
+  }
+}

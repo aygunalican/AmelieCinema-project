@@ -1,0 +1,372 @@
+$f-display: 'Anton', 'Impact', sans-serif;
+$f-script: 'Kaushan Script', cursive;
+$f-body: 'Cormorant Garamond', Georgia, serif;
+$f-slab: 'Alfa Slab One', Georgia, serif;
+
+$grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+$ext: color-mix(in srgb, var(--accent) 32%, #000);
+
+.bd {
+  position: relative;
+  min-height: 100vh;
+  padding: 150px 24px 100px;
+  color: var(--page-text);
+
+  &::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 6;
+    pointer-events: none;
+    background-image: $grain;
+    background-size: 220px 220px;
+    opacity: 0.1;
+    mix-blend-mode: screen;
+  }
+
+  &__top {
+    position: relative;
+    z-index: 5; 
+    max-width: 1000px;
+    margin: 0 auto 50px;
+  }
+
+
+  &__back {
+    --L: 230px; 
+    position: relative;
+    display: block;
+    width: var(--L);
+    height: calc(var(--L) * 0.5);
+    text-decoration: none;
+    transition: transform 0.3s ease;
+
+    img {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: calc(var(--L) * 1.32);
+      height: calc(var(--L) * 1.32);
+      max-width: none;
+      object-fit: contain;
+      transform: translate(-50%, -50%) rotate(90deg);
+      filter: drop-shadow(0 4px 12px rgba(255, 160, 40, 0.3));
+    }
+
+
+    span {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 41%;
+      right: 14%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: $f-display;
+      font-size: calc(var(--L) * 0.05);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: #8a1c10;
+    }
+
+    &:hover { transform: translateX(-6px); }
+  }
+  &__poster {
+    position: relative;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 56px 60px 64px;
+    color: #2a170a;
+    isolation: isolate;
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.75);
+
+    > :not(.bd__tape):not(.bd__paper) {
+      position: relative;
+      z-index: 2;
+    }
+  }
+
+  &__paper {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    isolation: isolate;
+    background: color-mix(in srgb, var(--accent) 20%, #d9caa2);
+
+    .bd__wash {
+      position: absolute;
+      inset: -60px;
+      z-index: 1;
+      background-size: cover;
+      background-position: center;
+      filter: blur(46px) saturate(1.5) brightness(1.25);
+      mix-blend-mode: multiply;
+      opacity: 0.6;
+    }
+
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: url('/paper.jpg') center / cover;
+      mix-blend-mode: multiply;
+      opacity: 0.5;
+    }
+
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      background:
+        repeating-linear-gradient(0deg, rgba(60, 35, 10, 0.05) 0 1px, transparent 1px 8px),
+        linear-gradient(90deg, transparent 49.6%, rgba(0, 0, 0, 0.12) 50%, rgba(255, 255, 255, 0.1) 50.4%, transparent 50.8%),
+        linear-gradient(180deg, transparent 66.4%, rgba(0, 0, 0, 0.1) 66.7%, rgba(255, 255, 255, 0.07) 67%, transparent 67.3%),
+        radial-gradient(ellipse 40% 30% at 20% 28%, rgba(255, 246, 220, 0.2), transparent 70%),
+        radial-gradient(ellipse 35% 28% at 82% 72%, rgba(60, 25, 0, 0.2), transparent 70%),
+        radial-gradient(ellipse at center, transparent 45%, rgba(50, 20, 0, 0.5) 100%);
+    }
+  }
+
+  &__tape {
+    position: absolute;
+    z-index: 3;
+    width: 110px;
+    height: 30px;
+    background: rgba(230, 216, 180, 0.6);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    &--l { top: -10px; left: -30px; transform: rotate(-38deg); }
+    &--r { top: -10px; right: -30px; transform: rotate(38deg); }
+  }
+
+  &__month {
+    display: block;
+    font-family: $f-script;
+    font-size: 1.5rem;
+    line-height: 1;
+    opacity: 0.8;
+  }
+
+  &__title {
+    font-family: $f-display;
+    font-weight: 400;
+    text-transform: uppercase;
+    font-size: clamp(2.4rem, 6.4vw, 5rem);
+    line-height: 1;
+    letter-spacing: 1px;
+    margin: 8px 0 34px;
+    color: color-mix(in srgb, var(--accent) 62%, #140800);
+    text-shadow: 0 0 1.5px currentColor;
+  }
+
+  &__body {
+    &::after { content: ''; display: block; clear: both; }
+  }
+
+  &__print {
+    float: left;
+    width: 300px;
+    margin: 4px 36px 14px 0;
+    padding: 10px 10px 12px;
+    background: #efe2c2;
+    color: #2a1a10;
+    transform: rotate(-1.5deg);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+
+    img {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      filter: sepia(0.3) contrast(1.05);
+    }
+
+    figcaption {
+      margin-top: 8px;
+      font-family: $f-script;
+      font-size: 0.92rem;
+      line-height: 1.25;
+      text-align: center;
+    }
+  }
+
+  &__text {
+    font-family: $f-body;
+    font-weight: 700;
+    font-size: 1.36rem;
+    line-height: 1.62;
+    text-align: justify;
+    hyphens: auto;
+
+    p { margin-bottom: 14px; }
+  }
+
+  &__intro {
+    font-size: 1.6rem !important;
+    font-style: italic;
+
+    &::first-letter {
+      font-family: $f-display;
+      font-style: normal;
+      font-size: 3.6rem;
+      float: left;
+      line-height: 0.85;
+      padding: 4px 10px 0 0;
+      color: color-mix(in srgb, var(--accent) 62%, #140800);
+    }
+  }
+
+ 
+  &__ctawrap {
+    display: inline-block;
+    margin-top: 14px;
+    filter: drop-shadow(3px 5px 0 rgba(0, 0, 0, 0.28));
+    transition: transform 0.25s;
+    &:hover { transform: translateY(-3px) rotate(-1deg); }
+  }
+
+  &__cta {
+    --notch: 11px;
+    position: relative;
+    display: block;
+    padding: 15px 46px;
+    background: linear-gradient(180deg, #f0cf86, #dcae5a);
+    color: #4a2606;
+    font-family: $f-display;
+    font-size: 1.15rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 6px;
+    -webkit-mask:
+      radial-gradient(circle var(--notch) at 0 50%, #0000 97%, #000) left / 51% 100% no-repeat,
+      radial-gradient(circle var(--notch) at 100% 50%, #0000 97%, #000) right / 51% 100% no-repeat;
+    mask:
+      radial-gradient(circle var(--notch) at 0 50%, #0000 97%, #000) left / 51% 100% no-repeat,
+      radial-gradient(circle var(--notch) at 100% 50%, #0000 97%, #000) right / 51% 100% no-repeat;
+
+    span { position: relative; z-index: 2; }
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 5px;
+      border: 1.5px dashed rgba(74, 38, 6, 0.6);
+      border-radius: 3px;
+    }
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: $grain;
+      background-size: 120px 120px;
+      mix-blend-mode: multiply;
+      opacity: 0.3;
+    }
+  }
+
+  &__related {
+    max-width: 1000px;
+    margin: 70px auto 0;
+    h3 {
+      font-family: $f-script;
+      font-size: 1.8rem;
+      margin-bottom: 18px;
+      color: var(--page-eyebrow);
+    }
+
+    > div {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 22px;
+    }
+  }
+
+  &__tkwrap {
+    display: block;
+    filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.6));
+    transition: transform 0.3s ease;
+    &:hover { transform: translateY(-6px) rotate(-1deg); }
+  }
+
+  &__tk {
+    --notch: 13px;
+    position: relative;
+    display: block;
+    padding: 20px 28px 22px;
+    background: var(--accent);
+    color: var(--ink);
+    text-decoration: none;
+    border-radius: 12px;
+    -webkit-mask:
+      radial-gradient(circle var(--notch) at 0 50%, #0000 97%, #000) left / 51% 100% no-repeat,
+      radial-gradient(circle var(--notch) at 100% 50%, #0000 97%, #000) right / 51% 100% no-repeat;
+    mask:
+      radial-gradient(circle var(--notch) at 0 50%, #0000 97%, #000) left / 51% 100% no-repeat,
+      radial-gradient(circle var(--notch) at 100% 50%, #0000 97%, #000) right / 51% 100% no-repeat;
+
+    // nöqtəli xətt
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 7px;
+      border: 1.5px dashed color-mix(in srgb, var(--ink) 55%, transparent);
+      border-radius: 8px;
+      pointer-events: none;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image: $grain;
+      background-size: 150px 150px;
+      mix-blend-mode: multiply;
+      opacity: 0.4;
+    }
+
+    small {
+      position: relative;
+      z-index: 2;
+      display: block;
+      font-family: $f-script;
+      font-size: 1.1rem;
+      text-shadow: 2px 2px 0 $ext;
+    }
+
+    b {
+      position: relative;
+      z-index: 2;
+      display: block;
+      font-family: $f-slab;
+      font-weight: 400;
+      font-size: 1.55rem;
+      line-height: 1.1;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      // 3D yazı
+      text-shadow:
+        1px 1px 0 $ext, 2px 2px 0 $ext, 3px 3px 0 $ext, 4px 4px 0 $ext,
+        6px 8px 8px rgba(0, 0, 0, 0.5);
+    }
+  }
+
+  &__missing { text-align: center; padding: 60px 0; }
+}
+
+@media (max-width: 800px) {
+  .bd {
+    &__poster { padding: 38px 22px 44px; }
+    &__print { float: none; width: 100%; margin: 0 0 24px; }
+    &__text { font-size: 1.22rem; text-align: left; }
+    &__back { --L: 190px; }
+    &__tape { width: 80px; }
+  }
+}

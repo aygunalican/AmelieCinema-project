@@ -1,0 +1,44 @@
+.frames {
+  position: absolute;
+  z-index: 0;
+  display: flex;
+  gap: 8px;
+  padding: 18px 8px;
+  background: #0c0905;
+  transform: rotate(-3deg);
+  opacity: 0.22;
+  filter: sepia(0.6);
+  pointer-events: none;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 8px;
+    background: repeating-linear-gradient(90deg, transparent 0 6px, rgba(240, 232, 208, 0.85) 6px 14px, transparent 14px 20px);
+  }
+  &::before { top: 5px; }
+  &::after { bottom: 5px; }
+
+  i {
+    flex: 1;
+    min-width: 0;
+    background-size: cover;
+    border: 1px solid rgba(240, 232, 208, 0.25);
+  }
+}
+
+.evt .frames { inset: 16px calc(var(--stub) + 8px) 16px 150px; }
+.evt__main { position: relative; z-index: 1; }
+
+.cst .frames {
+  inset: auto -6% calc(var(--stub) + 20px) -6%;
+  height: 150px;
+  mix-blend-mode: multiply;
+  opacity: 0.3;
+}
+.cst__top,
+.cst__photo,
+.cst__body { position: relative; z-index: 1; }

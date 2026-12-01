@@ -1,0 +1,123 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600&display=swap');
+
+.features-wrap {
+  position: relative;
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 32px;
+  box-sizing: border-box;
+  background: url('https://i.pinimg.com/1200x/fe/61/6d/fe616db10b0a600c820705f6c8db96f9.jpg') center / cover no-repeat;
+  isolation: isolate;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--section-overlay);
+    transition: background 0.3s ease;
+  }
+}
+
+.feature-row {
+  display: flex;
+  gap: 32px;
+  width: 100%;
+  min-width: 0;
+  padding: 10px 4px 22px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold-dim) transparent;
+
+
+  &::before,
+  &::after {
+    content: '';
+    flex: 1 0 0;
+  }
+}
+
+.poster {
+  flex: 0 0 230px;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 10px 12px;
+  background: var(--poster-bg);
+  color: var(--poster-text);
+  box-shadow: 0 14px 30px var(--poster-shadow);
+  scroll-snap-align: center;
+  transition: transform 0.4s ease, box-shadow 0.4s ease, background 0.3s ease;
+
+  &:hover {
+    transform: translateY(-8px) rotate(-0.8deg);
+    box-shadow: 0 22px 45px var(--poster-shadow);
+  }
+}
+
+.poster-img {
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #1a120a;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+    filter: sepia(0.2) contrast(1.05);
+  }
+}
+
+.poster-title {
+  margin: 12px 0 8px;
+  font-family: 'Oswald', sans-serif;
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 0.95;
+  text-transform: uppercase;
+  color: var(--poster-text);
+
+  span {
+    font-weight: 300;
+    font-size: 0.5em;
+    letter-spacing: 1px;
+    margin-left: 4px;
+  }
+}
+
+.poster-lines {
+  list-style: none;
+  margin: 0 0 10px;
+  padding: 0;
+  font-family: 'Oswald', sans-serif;
+  font-weight: 300;
+  font-size: 11px;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.poster-desc {
+  margin: auto 0 0;
+  font-family: 'Oswald', sans-serif;
+  font-weight: 300;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+@media (max-width: 800px) {
+  .features-wrap { min-height: auto; padding: 40px 16px; }
+  .feature-row { gap: 20px; }
+  .poster { flex-basis: 200px; }
+}
+
+@media (max-width: 480px) {
+  .features-wrap { padding: 32px 10px; }
+  .feature-row { gap: 14px; }
+  .poster { flex-basis: 170px; }
+  .poster-title { font-size: 20px; }
+}

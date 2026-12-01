@@ -1,0 +1,188 @@
+// Şaquli 3D poster: yuxarıda şəkil, altında kağız. Siçanı izləyib əyilir (EventCard.tsx).
+// Texture (public/texture.jpg) həm kağızda, həm şəklin üstündə var.
+.evt {
+  --rx: 0deg;
+  --ry: 0deg;
+  --lift: 0px;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 300px;
+  cursor: pointer;
+  color: #151311;
+  background: #f4ecda;
+
+  // kağızın qalınlığı (kənarda) + kölgə
+  box-shadow:
+    1px 1px 0 #e0d6bd,
+    2px 2px 0 #d3c8ac,
+    3px 3px 0 #c5b99a,
+    4px 4px 0 #b6aa8a,
+    14px 22px 30px rgba(0, 0, 0, 0.6);
+
+  transform: perspective(900px) translateY(var(--lift)) rotateX(var(--rx)) rotateY(var(--ry));
+  transform-style: preserve-3d;
+  will-change: transform;
+  animation: evtIn 0.5s ease backwards;
+  transition: transform 0.25s ease-out, box-shadow 0.3s;
+
+  &:hover {
+    --lift: -8px;
+    box-shadow:
+      1px 1px 0 #e0d6bd,
+      2px 2px 0 #d3c8ac,
+      3px 3px 0 #c5b99a,
+      4px 4px 0 #b6aa8a,
+      18px 30px 40px rgba(0, 0, 0, 0.65);
+  }
+  &:focus-visible { outline: 2px solid #ffa312; outline-offset: 6px; }
+
+  // siçanı izləyən işıq parıltısı
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+    background: radial-gradient(circle at var(--mx, 50%) var(--my, 30%), rgba(255, 255, 255, 0.2), transparent 55%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    transform: translateZ(1px);
+  }
+  &:hover::before { opacity: 1; }
+}
+
+@keyframes evtIn {
+  from { opacity: 0; transform: perspective(900px) translateY(24px); }
+  to   { opacity: 1; transform: perspective(900px) translateY(0); }
+}
+
+.evt__art {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 1 / 1.05;
+  background: #1d1b1a;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 25%;
+    filter: contrast(1.04);
+  }
+
+  // texture şəklin üstündə: overlay (tünd yerlərdə də dən görünür)
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: url('/texture.jpg') center / cover;
+    mix-blend-mode: overlay;
+    filter: grayscale(1) brightness(0.55) contrast(3.2);
+    opacity: 0.85;
+  }
+}
+
+// şəklin üstündə overlay
+.evt__tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  padding: 2px 8px;
+  font: 700 12px 'Bebas Neue', sans-serif;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: #f1e9d8;
+  background: rgba(15, 13, 12, 0.75);
+}
+
+// kağız: texture-un özü fon kimi, krem tonla qarışır
+.evt__paper {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 16px 14px;
+  transform-style: preserve-3d;
+  background-color: #f4ecda;
+  background-image: url('/texture.jpg');
+  background-size: cover;
+  background-position: center;
+  background-blend-mode: multiply;
+
+  h3 {
+    margin: 0;
+    font: 400 24px / 1.05 'Anton', sans-serif;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+    color: #151311;
+    transform: translateZ(18px);
+  }
+}
+
+.evt__sub {
+  margin: 2px 0 4px;
+  font: italic 700 15px 'Cormorant Garamond', serif;
+  opacity: 0.8;
+  transform: translateZ(10px);
+}
+
+// "Where ______" xətləri
+.evt__line {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 7px;
+  transform: translateZ(10px);
+
+  span { flex: none; font: italic 700 17px 'Cormorant Garamond', serif; }
+  b {
+    flex: 1;
+    min-width: 0;
+    padding-bottom: 1px;
+    text-align: right;
+    font: 700 15px 'Bebas Neue', sans-serif;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    border-bottom: 1.5px solid #151311;
+  }
+}
+
+// qiymət + düymələr bir sətirdə (düymələr bir az öndədir)
+.evt__foot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  transform: translateZ(24px);
+
+  .ta {
+    flex: 1;
+    min-width: 0;
+    gap: 6px;
+    --ta-fg: #151311;
+    --ta-line: rgba(21, 19, 17, 0.7);
+  }
+
+  .ta__star,
+  .ta__add,
+  .ta__buy {
+    height: 32px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+  .ta__star { width: 32px; }
+}
+.evt__pricebox { display: flex; flex-direction: column; flex: none; min-width: 54px; }
+.evt__price { font: 400 26px / 1 'Anton', sans-serif; letter-spacing: 1px; }
+.evt__no { font: italic 700 12px 'Cormorant Garamond', serif; opacity: 0.6; }
+
+@media (prefers-reduced-motion: reduce) {
+  .evt { transform: none; transition: none; }
+}

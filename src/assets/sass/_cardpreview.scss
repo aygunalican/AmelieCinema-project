@@ -1,0 +1,30 @@
+.cp {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: 22px 16px 26px;
+  background: #0b0b0b;
+  border: 3px solid #0b0b0b;
+  box-shadow: 0 0 0 2px #efe6cf inset, 0 14px 30px rgba(0, 0, 0, 0.45);
+
+  &__tag {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 0.3em;
+    color: #ffd54a;
+    font-size: 15px;
+  }
+
+  .rccs__card--front,
+  .rccs__card--back {
+    background: linear-gradient(135deg, #232323, #0b0b0b) !important;
+    border: 1px solid #ffd54a55;
+    color: #efe6cf;
+  }
+  .rccs__card--back .rccs__stripe { background: #000; }
+  .rccs__signature { background: repeating-linear-gradient(90deg, #efe6cf 0 6px, #d9ceb0 6px 12px); }
+  .rccs__number,
+  .rccs__expiry__value,
+  .rccs__name { font-family: 'Anton', 'Bebas Neue', sans-serif; letter-spacing: 0.08em; color: #ffd54a; }
+  .rccs__chip { filter: sepia(1) saturate(2) hue-rotate(5deg); }
+}

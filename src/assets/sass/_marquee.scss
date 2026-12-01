@@ -1,0 +1,78 @@
+@import url('https://fonts.googleapis.com/css2?family=Special+Elite&display=swap');
+
+.marquee-strip {
+  --h: 90px;
+  width: 100%;
+  overflow: hidden;
+  background: #000;
+  animation: flicker 0.5s steps(2) infinite;
+}
+.marquee-inner {
+  display: flex;
+  width: max-content;
+  animation: marquee 24s linear infinite;
+  will-change: transform;
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@keyframes flicker {
+  0%   { opacity: 1; }
+  50%  { opacity: 0.985; }
+  100% { opacity: 1; }
+}
+
+.marquee-block {
+  position: relative;
+  flex: none;
+  height: var(--h);
+  width: calc(var(--h) * 971 / 347);
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: calc(var(--h) * 0.075);
+  padding: calc(var(--h) * 0.17) calc(var(--h) * 0.035);
+
+  /* şəkil: ağ-qara + yüngül sepia */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      url('/film-strip-3.png') center / 100% 100% no-repeat,
+      #e9e2d0;
+    filter: grayscale(1) sepia(0.35) contrast(1.15) brightness(0.95);
+  }
+
+  /* dən (grain) + künc qaralması */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.45) 100%),
+      repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.06) 0 1px, transparent 1px 3px);
+    mix-blend-mode: multiply;
+  }
+}
+
+.marquee-text {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 0 4px;
+  font-family: 'Special Elite', 'Courier New', monospace;
+  font-size: calc(var(--h) * 0.15);
+  letter-spacing: 1px;
+  line-height: 1.1;
+  text-align: center;
+  text-transform: uppercase;
+  color: #2b2118;
+  opacity: 0.9;
+}

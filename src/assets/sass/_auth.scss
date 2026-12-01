@@ -1,0 +1,483 @@
+$f-title: 'Bebas Neue', sans-serif;
+$f-chalk: 'Caveat', cursive;
+
+// tabaşir lövhəsinin çox zəif dəni
+$noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .4 -.16'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+// bu səhifələrdə ümumi arxa plandakı lentlər, kvadratlar və işıq sızmaları gizlənir
+body:has(.auth) .backdrop > :not(.bd-dust):not(.bd-grain) { display: none; }
+
+.auth {
+  --board-w: min(1000px, 98vw, 76vh); // klapperin eni
+  --rx: 0deg;
+  --ry: 0deg;
+
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  height: 100vh;
+  min-height: 700px;
+  padding: 150px 0 40px;
+  overflow: hidden;
+  isolation: isolate;
+
+  @media (max-width: 600px) { padding-top: 120px; }
+}
+
+.auth__defs { position: absolute; }
+
+// ─── ARXA PLAN: kino səhnəsi ───
+// qara fon + yuxarıdan isti işıq + şüanın içində toz + yanlarda pərdə + döşəmə parıltısı
+.stage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 0%, rgba(255, 214, 150, 0.1), transparent 70%),
+    radial-gradient(ellipse 80% 30% at 50% 100%, rgba(40, 10, 6, 0.55), transparent 70%),
+    #050404;
+}
+
+// projektor şüası (yavaş yırğalanır)
+.stage__beam {
+  position: absolute;
+  left: 50%;
+  top: -6%;
+  width: 120vh;
+  height: 120%;
+  transform: translateX(-50%);
+  transform-origin: 50% 0;
+  background: conic-gradient(
+    from 162deg at 50% 0%,
+    transparent 0deg,
+    rgba(255, 228, 184, 0.05) 6deg,
+    rgba(255, 228, 184, 0.13) 18deg,
+    rgba(255, 228, 184, 0.05) 30deg,
+    transparent 36deg
+  );
+  filter: blur(16px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, rgba(0, 0, 0, 0.65) 55%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0, rgba(0, 0, 0, 0.65) 55%, transparent 100%);
+  animation: beam-sway 16s ease-in-out infinite alternate;
+}
+@keyframes beam-sway {
+  from { transform: translateX(-50%) rotate(-1.2deg); }
+  to   { transform: translateX(-50%) rotate(1.2deg); }
+}
+
+// lövhənin altındakı döşəmə parıltısı
+.stage__floor {
+  position: absolute;
+  left: 50%;
+  bottom: 6%;
+  width: 80vw;
+  height: 20vh;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, rgba(255, 190, 110, 0.12), transparent 65%);
+  filter: blur(10px);
+}
+
+
+@keyframes curtain-sway {
+  from { background-position: 0 0, 0 0; }
+  to   { background-position: 0 0, 18px 0; }
+}
+
+// şüanın içindəki toz zərrəcikləri
+.stage__dust i {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: rgba(255, 236, 200, 0.8);
+  box-shadow: 0 0 6px rgba(255, 220, 170, 0.6);
+  opacity: 0;
+  animation: mote var(--d) ease-in-out var(--delay) infinite;
+}
+@keyframes mote {
+  0%   { opacity: 0;   transform: translate(0, 0); }
+  20%  { opacity: 0.7; }
+  80%  { opacity: 0.5; }
+  100% { opacity: 0;   transform: translate(var(--dx), -90px); }
+}
+
+// ─── KLAPPERBOARD (kodla yaradılıb) ───
+// Bütün ölçülər cqw = klapperin enindən faizdir: ekran necə olsa da nisbət dəyişmir.
+.board {
+  --ink: #f3eee1;    // ağ tabaşir
+  --amber: #ffb347;  // sarı tabaşir
+  --red: #ff7a66;    // qırmızı tabaşir
+
+  position: relative;
+  z-index: 4;
+  container-type: inline-size;
+  width: var(--board-w);
+  filter: drop-shadow(0 26px 30px rgba(0, 0, 0, 0.884));
+
+  // siçanın ardınca əyilir (AuthShell.tsx → onMove)
+  transform: perspective(1400px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.3s ease-out;
+  will-change: transform;
+}
+
+// zolaqlı çubuq (yuxarıdakı, açılıb-bağlanan) və altındakı sabit zolaq
+.board__stick,
+.board__bar {
+  position: relative;
+  height: 8.6cqw;
+  box-shadow: inset 0 0 0 0.35cqw #0b0b0b;
+
+  // menteşə boltu
+  &::before {
+    content: '';
+    position: absolute;
+    left: 1.3cqw;
+    bottom: 1.2cqw;
+    width: 2cqw;
+    height: 2cqw;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #cfcfcf, #4b4b4b 60%, #1a1a1a);
+    box-shadow: 0 0 0 0.3cqw #0a0a0a;
+  }
+}
+
+.board__stick {
+  z-index: 3;
+  margin-bottom: -0.4cqw;
+  border-radius: 0.8cqw 0.8cqw 0 0;
+  cursor: pointer;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.16), transparent 28%, rgba(0, 0, 0, 0.4)),
+    repeating-linear-gradient(118deg, #0b0b0b 0 4.2cqw, #d8d2c2 4.2cqw 8.4cqw);
+  transform-origin: 1.4cqw 100%;
+  transform: rotate(-8deg);
+  transition: transform 0.45s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.board__bar {
+  z-index: 2;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.048), transparent 28%, rgba(0, 0, 0, 0.4)),
+    repeating-linear-gradient(118deg, #d8d2c2 0 4.2cqw, #0b0b0b 4.2cqw 8.4cqw);
+}
+
+// çubuq vurur
+.board.is-tap .board__stick { animation: stick-tap 0.7s ease; }
+@keyframes stick-tap {
+  0%   { transform: rotate(-8deg); }
+  22%  { transform: rotate(0deg); }
+  40%  { transform: rotate(-3deg); }
+  100% { transform: rotate(-8deg); }
+}
+
+// lövhə: demək olar ki, qara, çox zəif dən
+.board__slate {
+  position: relative;
+  padding: 4.4cqw 5.4cqw 3.6cqw;
+  border-radius: 0 0 0.9cqw 0.9cqw;
+  background:
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.795), transparent 3cqw),
+    radial-gradient(ellipse 46% 14% at 28% 74%, rgba(8, 0, 0, 0.74), transparent 70%),
+    radial-gradient(ellipse 38% 11% at 72% 30%, rgba(155, 9, 9, 0.018), transparent 70%),
+    $noise,
+    linear-gradient(160deg, #060707, #070808);
+  box-shadow:
+    inset 0 0 0 1.2cqw #202020,
+    inset 0 0 0 1.45cqw rgba(199, 5, 5, 0.035),
+    inset 0 3cqw 6cqw rgba(0, 0, 0, 0.55);
+}
+
+// siçanın ardınca gəzən çox yumşaq işıq parıltısı
+.slate__glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 35%), rgba(255, 255, 255, 0.045), transparent 50%);
+}
+
+// sual və forma eyni yerdə üst-üstə durur, biri görünür
+.slate__stage {
+  display: grid;
+  min-height: 42cqw;
+}
+.slate__ask,
+.slate__form {
+  grid-area: 1 / 1;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+
+  &.is-hidden {
+    opacity: 0;
+    transform: translateY(1.2cqw);
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+// ─── "Do you have a ticket?" ───
+.slate__ask {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.auth__q {
+  margin: 0 0 3.4cqw;
+  text-align: center;
+  font-family: $f-chalk;
+  font-weight: 700;
+  font-size: 8.4cqw;
+  line-height: 1.02;
+  color: var(--ink);
+  text-shadow: 0 0 1cqw rgba(255, 255, 255, 0.3);
+  filter: url(#chalk);
+  transform: rotate(-0.6deg);
+}
+
+.auth__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3cqw;
+}
+
+// tabaşirlə çəkilmiş düymə: əlcatan əyri çərçivə + zolaqla kölgə
+.atkwrap { display: inline-block; }
+
+.atk {
+  --hatch: rgba(255, 179, 71, 0.2);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 36cqw;
+  padding: 2cqw 3.4cqw;
+  font-family: $f-chalk;
+  font-weight: 700;
+  font-size: 5cqw;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  background: repeating-linear-gradient(135deg, var(--hatch) 0 0.7cqw, transparent 0.7cqw 1.5cqw);
+  border: 0.55cqw solid currentColor;
+  border-radius: 1.6cqw 2.4cqw 1.8cqw 2.6cqw / 2.4cqw 1.6cqw 2.6cqw 1.8cqw;
+  appearance: none;
+  cursor: pointer;
+  filter: url(#chalk);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+
+  &--gold { color: var(--amber); }
+  &--red  { color: var(--red); --hatch: rgba(255, 122, 102, 0.2); }
+
+  &:hover { transform: rotate(-1.2deg) scale(1.04); background-color: rgba(255, 255, 255, 0.05); }
+  &:focus-visible { outline: 0.4cqw dashed var(--amber); outline-offset: 0.8cqw; }
+}
+
+// ─── forma ───
+.slate__form {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2.4cqw;
+  font-family: $f-chalk;
+  color: var(--ink);
+}
+
+.clap__title {
+  margin: 0;
+  font-family: $f-chalk;
+  font-weight: 700;
+  font-size: 6cqw;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--amber);
+  text-shadow: 0 0 0.8cqw rgba(255, 179, 71, 0.35);
+  filter: url(#chalk);
+  transform: rotate(-0.5deg);
+
+  // başlığın altındakı tabaşir xətti
+  &::after {
+    content: '';
+    display: block;
+    height: 0.5cqw;
+    margin-top: 1.4cqw;
+    border-radius: 1cqw;
+    background: rgba(255, 179, 71, 0.55);
+  }
+}
+
+.clap__fields {
+  display: flex;
+  flex-direction: column;
+  gap: 2.2cqw;
+}
+
+.clap__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 20cqw 1fr;
+  align-items: end;
+  column-gap: 2cqw;
+
+  &:nth-child(odd)  { transform: rotate(-0.35deg); }
+  &:nth-child(even) { transform: rotate(0.3deg); }
+
+  span {
+    padding-bottom: 0.8cqw;
+    font-family: $f-chalk;
+    font-weight: 700;
+    font-size: 4.6cqw;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(243, 238, 225, 0.82);
+    filter: url(#chalk);
+    transition: color 0.2s;
+  }
+
+  input {
+    width: 100%;
+    min-width: 0;
+    padding: 0 0 0.4cqw;
+    background: transparent;
+    border: 0;
+    outline: none;
+    font-family: $f-chalk;
+    font-weight: 500;
+    font-size: 6.4cqw;
+    line-height: 1.1;
+    color: #f6f1e4;
+    caret-color: var(--amber);
+    text-shadow: 0 0 0.6cqw rgba(255, 255, 255, 0.35);
+
+    &::placeholder { color: rgba(243, 238, 225, 0.28); }
+
+    // brauzerin avtomatik doldurması lövhənin rəngini pozmasın
+    &:-webkit-autofill {
+      -webkit-text-fill-color: #f6f1e4;
+      box-shadow: 0 0 0 100px #0e1011 inset;
+      transition: background-color 9999s;
+    }
+  }
+
+  // yazı xətti
+  i {
+    grid-column: 1 / -1;
+    height: 0.5cqw;
+    margin-top: 0.4cqw;
+    border-radius: 1cqw;
+    background: rgba(243, 238, 225, 0.5);
+    filter: url(#chalk);
+    transition: background 0.2s;
+  }
+
+  &:focus-within {
+    span { color: var(--amber); }
+    i { background: var(--amber); }
+  }
+}
+
+.clap__err,
+.clap__info {
+  margin: 0;
+  font-family: $f-chalk;
+  font-weight: 700;
+  font-size: 4.6cqw;
+  line-height: 1.1;
+  filter: url(#chalk);
+}
+.clap__err  { color: var(--red); }
+.clap__info { color: #a8e6a3; }
+
+.clap__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3cqw;
+
+  button {
+    padding: 1.2cqw 5.6cqw;
+    font-family: $f-chalk;
+    font-weight: 700;
+    font-size: 5.4cqw;
+    line-height: 1;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--amber);
+    background: repeating-linear-gradient(135deg, rgba(255, 179, 71, 0.2) 0 0.7cqw, transparent 0.7cqw 1.5cqw);
+    border: 0.55cqw solid var(--amber);
+    border-radius: 1.6cqw 2.4cqw 1.8cqw 2.6cqw / 2.4cqw 1.6cqw 2.6cqw 1.8cqw;
+    cursor: pointer;
+    filter: url(#chalk);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+
+    &:hover:not(:disabled) { transform: rotate(-1deg) scale(1.03); background-color: rgba(255, 179, 71, 0.18); }
+    &:focus-visible { outline: 0.4cqw dashed var(--amber); outline-offset: 0.8cqw; }
+    &:disabled { opacity: 0.6; cursor: wait; }
+  }
+
+  a {
+    font-family: $f-chalk;
+    font-weight: 500;
+    font-size: 5.2cqw;
+    color: rgba(243, 238, 225, 0.82);
+    text-decoration: none;
+    filter: url(#chalk);
+    transition: color 0.2s;
+
+    &:hover { color: var(--amber); }
+  }
+}
+
+// lövhənin altındakı cədvəl: ROLL / SCENE / TAKE / DATE
+.slate__meta {
+  display: grid;
+  grid-template-columns: 0.9fr 0.9fr 0.8fr 1.5fr;
+  margin-top: 3cqw;
+  border: 0.45cqw solid rgba(243, 238, 225, 0.5);
+  filter: url(#chalk);
+
+  > div {
+    padding: 0.8cqw 1.4cqw 1cqw;
+    border-left: 0.45cqw solid rgba(243, 238, 225, 0.5);
+
+    &:first-child { border-left: 0; }
+  }
+
+  small {
+    display: block;
+    font-family: $f-title;
+    font-size: 2.4cqw;
+    line-height: 1;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(243, 238, 225, 0.6);
+  }
+
+  b {
+    display: block;
+    font-family: $f-chalk;
+    font-weight: 700;
+    font-size: 4.6cqw;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+}
+
+@media (max-width: 600px) {
+  .atk { min-width: 0; flex: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .board { transform: none; }
+  .stage__beam,
+  .stage__curtain,
+  .stage__dust i { animation: none; }
+  .board.is-tap .board__stick { animation: none; }
+}

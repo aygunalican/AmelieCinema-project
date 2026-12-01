@@ -1,0 +1,657 @@
+@import url("https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Courier+Prime:wght@400;700&family=Special+Elite&display=swap");
+
+$yellow: #ffd54a;
+$orange: #ffa312;
+$cream: #efe6cf;
+$black: #0b0b0b;
+$red: #b8321a;
+$gold: #c9a84c;
+$chalk: #f4f1e8;
+$chalk-line: rgba(244, 241, 232, 0.88);
+$lead: #ff6a5e;
+$wine: #6d1a2a;
+$wine-l: #9a2b40;
+$bulb: #ffd54a;
+$rc-paper: #fbfaf6;
+$rc-ink: #1c1c1c;
+
+// bilet (təsdiq səhifəsi)
+$tk-paper: #e8dfca;
+$tk-ink: #2a2012;
+
+$noise: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.35  0 0 0 0 0.28  0 0 0 0 0.15  0 0 0 0.4 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+$noise-light: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.2  0 0 0 0 0.2  0 0 0 0 0.2  0 0 0 0.13 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+
+.ck {
+  position: relative;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 150px 24px 110px;
+  color: #f5edd6;
+}
+
+// ─── başlıq ───
+.ck__head { text-align: center; margin: 8px 0 38px; }
+.ck__title {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: 'Alfa Slab One', serif;
+  font-weight: 400;
+  font-size: clamp(38px, 5vw, 64px);
+  line-height: 0.95;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: $orange;
+  text-shadow: 1px 1px 0 #e3231a, 2px 2px 0 #d11f16, 3px 3px 0 #b81a11, 4px 4px 0 #8f120b;
+
+  span { display: block; }
+}
+.ck__lead {
+  margin: 22px 0 0;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 18px;
+  line-height: 1.5;
+  color: rgba(245, 237, 214, 0.75);
+
+  b { color: $gold; font-style: normal; letter-spacing: 2px; }
+}
+
+.ck__steps {
+  list-style: none;
+  margin: 0 auto 6px;
+  padding: 0;
+  max-width: 560px;
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font: 400 15px 'Bebas Neue', sans-serif;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba($chalk, 0.35);
+
+    b {
+      font-weight: 400;
+      font-size: 15px;
+      letter-spacing: 0;
+      color: rgba($lead, 0.6);
+    }
+
+    &.is-done { color: rgba($chalk, 0.6); }
+    &.is-done b { color: rgba($chalk, 0.6); }
+    &.is-now { color: $chalk; border-bottom: 2px solid $lead; padding-bottom: 2px; }
+    &.is-now b { color: $lead; }
+  }
+}
+
+// ─── düzülüş ───
+.ck__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 390px;
+  gap: 44px;
+  align-items: start;
+}
+
+// ─── sol: qara lövhə, ağ təbaşir (dashboard formasında) ───
+.ck__panel {
+  counter-reset: fld;
+  padding: 0 0 22px;
+  color: $chalk;
+  background:
+    $noise-light,
+    radial-gradient(ellipse at 50% 0%, #1c1b19 0%, #0c0b0a 75%);
+  border: 3px solid $chalk-line;
+  box-shadow:
+    0 0 0 8px #0d0c0b,
+    0 0 0 10px rgba($chalk, 0.3),
+    0 24px 40px rgba(0, 0, 0, 0.7);
+
+  .ck__err,
+  .ck__demo,
+  .ck__actions { padding-left: 20px; padding-right: 20px; }
+}
+
+.ck__h {
+  margin: 0;
+  padding: 24px 16px 0;
+  text-align: center;
+  font: 400 clamp(30px, 3.6vw, 44px) 'Bebas Neue', sans-serif;
+  letter-spacing: 9px;
+  text-transform: uppercase;
+  color: $chalk;
+  text-shadow: 0 0 1px rgba(255, 255, 255, 0.6);
+
+  &::after {
+    content: 'Amélie Cinema · box office';
+    display: block;
+    padding: 4px 0 16px;
+    font: italic 600 17px 'Cormorant Garamond', serif;
+    letter-spacing: 0;
+    text-transform: none;
+    text-shadow: none;
+    opacity: 0.65;
+    border-bottom: 3px solid $chalk-line;
+  }
+}
+
+// sahələr: sıra nömrəsi (qırmızı) + etiket + təbaşirlə yazı
+.ck__row {
+  display: grid;
+  grid-template-columns: 44px 100px 1fr;
+  align-items: center;
+  gap: 10px;
+  min-height: 62px;
+  padding: 6px 20px;
+  border-bottom: 3px solid $chalk-line;
+  transition: background 0.2s;
+
+  &::before {
+    counter-increment: fld;
+    content: counter(fld, decimal-leading-zero);
+    font: 400 24px 'Bebas Neue', sans-serif;
+    color: $lead;
+  }
+
+  span {
+    font: 400 20px 'Bebas Neue', sans-serif;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: $chalk;
+  }
+
+  input {
+    width: 100%;
+    min-width: 0;
+    padding: 2px 0;
+    background: transparent;
+    border: 0;
+    outline: 0;
+    font: 500 28px / 1.1 'Caveat', cursive;
+    color: $chalk;
+    text-shadow: 0 0 1px rgba(255, 255, 255, 0.5);
+    caret-color: $lead;
+    color-scheme: dark;
+
+    &::placeholder { color: rgba($chalk, 0.25); }
+  }
+
+  &:focus-within { background: rgba($chalk, 0.07); }
+  &:focus-within::before { color: $chalk; }
+}
+
+.ck__row2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+
+  .ck__row { grid-template-columns: 44px 70px 1fr; }
+  .ck__row:first-child { border-right: 3px solid $chalk-line; }
+}
+
+// ödəniş üsulu: yan menyudakı sətirlər kimi
+.ck__methods {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 3px solid $chalk-line;
+
+  button {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    min-height: 66px;
+    padding: 6px 20px;
+    text-align: left;
+    cursor: pointer;
+    color: $chalk;
+    background: transparent;
+    border: 0;
+    transition: background 0.2s, color 0.2s;
+
+    &:first-child { border-right: 3px solid $chalk-line; }
+
+    b {
+      font: 400 22px 'Bebas Neue', sans-serif;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+    }
+    span {
+      font: italic 600 15px 'Cormorant Garamond', serif;
+      opacity: 0.7;
+    }
+
+    &:hover { background: rgba($chalk, 0.08); }
+    &.is-on { background: $chalk; color: #15120f; }
+  }
+}
+
+// kart önizləməsi (react-credit-cards-2)
+.cp {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 18px 0 20px;
+  border-bottom: 3px solid $chalk-line;
+
+  &__tag {
+    font: 400 14px 'Bebas Neue', sans-serif;
+    letter-spacing: 0.4em;
+    color: $lead;
+  }
+
+  .rccs__card--front,
+  .rccs__card--back {
+    background: linear-gradient(135deg, #232220, #0b0b0b) !important;
+    border: 1px solid rgba($chalk, 0.45);
+    color: $chalk;
+  }
+  .rccs__card--back .rccs__stripe { background: #000; }
+  .rccs__signature { background: repeating-linear-gradient(90deg, $chalk 0 6px, #d9ceb0 6px 12px); }
+  .rccs__number,
+  .rccs__expiry__value,
+  .rccs__name {
+    font-family: 'Caveat', cursive;
+    font-size: 1.15em;
+    letter-spacing: 0.06em;
+    color: $chalk;
+  }
+  .rccs__chip { filter: sepia(1) saturate(1.4) hue-rotate(-5deg); }
+}
+
+.ck__demo {
+  margin: 8px 0 0;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.4;
+  color: rgba($cream, 0.6);
+}
+
+.ck__err {
+  margin: 14px 0 0;
+  font-family: 'Special Elite', monospace;
+  font-size: 16px;
+  color: #ff6b57;
+}
+
+.ck__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-top: 26px;
+
+  &--center { justify-content: center; margin-top: 40px; }
+}
+
+.ck__btn {
+  appearance: none;
+  cursor: pointer;
+
+  &:disabled { opacity: 0.5; cursor: not-allowed; }
+}
+
+.ck__link {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 15px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: rgba($cream, 0.6);
+  transition: color 0.25s;
+
+  &:hover { color: $yellow; }
+
+  &--btn {
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+  }
+}
+
+// ─── sağ: kassa çeki ───
+.ck__side {
+  position: sticky;
+  top: 130px;
+  filter: drop-shadow(0 22px 28px rgba(0, 0, 0, 0.55));
+}
+
+.ck__receipt {
+  padding: 36px 22px 34px;
+  color: $rc-ink;
+  font-family: 'Courier Prime', monospace;
+  background: $noise-light, $rc-paper;
+
+  // üst-alt dişli kənar
+  -webkit-mask:
+    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / 14px 51% repeat-x,
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 14px 51% repeat-x;
+  mask:
+    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / 14px 51% repeat-x,
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 14px 51% repeat-x;
+}
+
+.ck__rtitle {
+  margin: 0;
+  text-align: center;
+  font-family: 'Special Elite', monospace;
+  font-weight: 400;
+  font-size: 25px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+.ck__rsub {
+  margin: 2px 0 14px;
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  opacity: 0.65;
+}
+.ck__rmeta {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding: 8px 0;
+  font-size: 13px;
+  border-top: 1px dashed rgba($rc-ink, 0.6);
+  border-bottom: 1px dashed rgba($rc-ink, 0.6);
+}
+
+.ck__lines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li {
+    padding: 11px 0;
+    border-bottom: 1px dashed rgba($rc-ink, 0.4);
+
+    b {
+      display: block;
+      font-weight: 700;
+      font-size: 15px;
+      line-height: 1.2;
+      text-transform: uppercase;
+    }
+    span {
+      display: block;
+      margin: 2px 0 4px;
+      font-size: 12px;
+      line-height: 1.3;
+      color: rgba($rc-ink, 0.65);
+    }
+    p {
+      display: flex;
+      align-items: baseline;
+      margin: 0;
+      font-size: 14px;
+    }
+    em { font-style: normal; }
+    strong { font-weight: 700; }
+  }
+}
+.ck__dots {
+  flex: 1;
+  margin: 0 6px;
+  border-bottom: 2px dotted rgba($rc-ink, 0.45);
+  transform: translateY(-3px);
+}
+
+.ck__promo {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+
+  input {
+    flex: 1;
+    min-width: 0;
+    padding: 7px 10px;
+    background: transparent;
+    border: 1px dashed rgba($rc-ink, 0.6);
+    outline: 0;
+    font-family: 'Courier Prime', monospace;
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: $rc-ink;
+
+    &::placeholder { color: rgba($rc-ink, 0.4); }
+    &:focus { border-style: solid; border-color: $rc-ink; }
+  }
+  button {
+    padding: 0 14px;
+    cursor: pointer;
+    font-family: 'Courier Prime', monospace;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: $rc-paper;
+    background: $rc-ink;
+    border: 0;
+    transition: background 0.25s;
+
+    &:hover { background: $red; }
+  }
+}
+.ck__promo-msg {
+  margin: 8px 0 0;
+  font-size: 13px;
+
+  &.ok { color: #2f7a35; }
+  &.bad { color: $red; }
+}
+
+.ck__sum {
+  margin: 16px 0 0;
+
+  div {
+    display: flex;
+    justify-content: space-between;
+    padding: 3px 0;
+    font-size: 14px;
+  }
+  dt, dd { margin: 0; }
+
+  &--disc { color: #2f7a35; }
+  &--total {
+    margin-top: 8px;
+    padding-top: 10px !important;
+    border-top: 2px solid $rc-ink;
+    font-family: 'Special Elite', monospace;
+    font-size: 24px !important;
+    letter-spacing: 1px;
+  }
+}
+
+.ck__vat {
+  margin: 8px 0 14px;
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba($rc-ink, 0.55);
+}
+.ck__thanks {
+  margin: 0 0 14px;
+  padding-top: 12px;
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border-top: 1px dashed rgba($rc-ink, 0.6);
+}
+.ck__digits {
+  display: block;
+  margin: 6px 0 16px;
+  text-align: center;
+  font-size: 13px;
+  letter-spacing: 5px;
+}
+.ck__receipt .ck__barcode {
+  width: 100%;
+  height: 58px;
+  background: repeating-linear-gradient(
+    90deg,
+    $rc-ink 0 2px, transparent 2px 4px,
+    $rc-ink 4px 5px, transparent 5px 8px,
+    $rc-ink 8px 11px, transparent 11px 13px,
+    $rc-ink 13px 14px, transparent 14px 17px
+  );
+}
+.ck__receipt .ck__link {
+  display: block;
+  text-align: center;
+  color: rgba($rc-ink, 0.65);
+  font-size: 13px;
+  &:hover { color: $red; }
+}
+
+// ─── boş səbət ───
+.ck__empty {
+  text-align: center;
+  padding: 40px 0;
+
+  p {
+    margin: 0 0 22px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 22px;
+    color: rgba(245, 237, 214, 0.7);
+  }
+}
+
+// ─── təsdiq: biletlər ───
+.ck__stubs {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.ck__stub {
+  --cut: calc(100% - 180px);
+
+  display: grid;
+  grid-template-columns: 110px 1fr 180px;
+  min-height: 150px;
+  color: $tk-ink;
+  background: $noise, linear-gradient(160deg, #f2eadb, $tk-paper 60%, #d5c9ae);
+  filter: drop-shadow(0 16px 22px rgba(0, 0, 0, 0.5));
+
+  -webkit-mask:
+    radial-gradient(circle 11px at var(--cut) 0, transparent 97%, #000),
+    radial-gradient(circle 11px at var(--cut) 100%, transparent 97%, #000);
+  -webkit-mask-composite: source-in;
+  mask:
+    radial-gradient(circle 11px at var(--cut) 0, transparent 97%, #000),
+    radial-gradient(circle 11px at var(--cut) 100%, transparent 97%, #000);
+  mask-composite: intersect;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: sepia(0.25) saturate(0.85) contrast(1.05);
+  }
+}
+
+.ck__stub-main {
+  padding: 18px 22px;
+  min-width: 0;
+
+  h3 {
+    margin: 2px 0 6px;
+    font-family: 'Bodoni Moda', 'Cormorant Garamond', serif;
+    font-weight: 900;
+    font-size: 24px;
+    line-height: 1.05;
+    text-transform: uppercase;
+  }
+  p {
+    margin: 2px 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: 15px;
+    color: rgba($tk-ink, 0.8);
+  }
+}
+.ck__stub-kind {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 12px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: $red;
+}
+.ck__stub-who {
+  margin-top: 10px !important;
+  font-style: normal !important;
+  font-family: 'Bebas Neue', sans-serif !important;
+  font-size: 14px !important;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.ck__stub-end {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px;
+  border-left: 2px dashed rgba($tk-ink, 0.5);
+
+  span { font-family: 'Bebas Neue', sans-serif; font-size: 13px; letter-spacing: 2px; }
+  b { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 24px; letter-spacing: 2px; }
+}
+
+.ck__stub .ck__barcode {
+  display: block;
+  width: 120px;
+  height: 46px;
+  background: repeating-linear-gradient(
+    90deg,
+    $tk-ink 0 2px, transparent 2px 4px,
+    $tk-ink 4px 5px, transparent 5px 8px,
+    $tk-ink 8px 11px, transparent 11px 13px,
+    $tk-ink 13px 14px, transparent 14px 17px
+  );
+}
+
+// ─── telefon ───
+@media (max-width: 960px) {
+  .ck__grid { grid-template-columns: 1fr; }
+  .ck__side { position: static; }
+}
+@media (max-width: 620px) {
+  .ck { padding: 120px 14px 80px; }
+  .ck__panel { padding: 50px 18px 24px; }
+  .ck__row { grid-template-columns: 78px 1fr; }
+  .ck__row2 { grid-template-columns: 1fr; .ck__row { grid-template-columns: 78px 1fr; } }
+  .ck__methods { grid-template-columns: 1fr; }
+  .ck__steps li span { font-size: 11px; letter-spacing: 1px; }
+  .ck__stub { grid-template-columns: 80px 1fr; --cut: 100%; }
+  .ck__stub-end { grid-column: 1 / -1; flex-direction: row; justify-content: space-between; border-left: 0; border-top: 2px dashed rgba($tk-ink, 0.5); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ck__panel::before { animation: none; }
+}
+
+// çap: yalnız biletlər
+@media print {
+  .ck__steps, .ck__head .ck__title, .ck__actions { display: none; }
+  .ck { padding: 0; color: #000; }
+}

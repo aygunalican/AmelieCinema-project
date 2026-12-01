@@ -1,0 +1,114 @@
+// Dişli kağız: public/cutted-ticket.png. Foto əsas hissəni tutur, yazılar altındadır.
+.cst {
+  --ink: #3b2a1a;
+  --ta-fg: #3b2a1a;
+  --ta-line: rgba(59, 42, 26, 0.6);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  box-sizing: border-box;
+  width: 290px;
+  aspect-ratio: 532 / 761;
+  padding: 20px 22px;
+  cursor: pointer;
+  color: var(--ink);
+  background: url('/cutted-ticket.png') center / 100% 100% no-repeat;
+  filter: drop-shadow(0 12px 12px rgba(0, 0, 0, 0.55));
+  animation: cstIn 0.5s ease backwards;
+  transition: transform 0.3s;
+
+  &:hover { transform: translateY(-6px); }
+  &:focus-visible { outline: 2px solid #ffa312; outline-offset: 4px; }
+
+  h3 {
+    margin: 6px 0 0;
+    font: 700 26px / 1 'Caveat', cursive;
+    overflow-wrap: anywhere;
+    color: var(--ink);
+  }
+
+  .ta { margin-top: 6px; }
+}
+
+@keyframes cstIn {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+// foto: qalan bütün boşluğu tutur
+.cst__photo {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 150px;
+  overflow: hidden;
+  background: #e9e1d1;
+  border: 1px solid rgba(59, 42, 26, 0.65);
+
+  img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 20%;
+    filter: sepia(0.2) contrast(1.02);
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(transparent 60%, rgba(30, 20, 10, 0.6));
+  }
+}
+
+.cst__tag {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  z-index: 2;
+  padding: 0 8px;
+  font: 700 16px / 1.3 'Caveat', cursive;
+  color: #f3e7cc;
+  background: rgba(40, 28, 18, 0.7);
+}
+
+.cst__price {
+  position: absolute;
+  right: 8px;
+  bottom: 4px;
+  z-index: 2;
+  font: 700 34px / 1 'Caveat', cursive;
+  color: #f6ecd2;
+  text-shadow: 1px 1px 0 rgba(30, 20, 10, 0.8);
+}
+
+// poçt möhürü: fotonun yuxarı sağ küncündə
+.cst__mark {
+  position: absolute;
+  top: 14px;
+  right: 10px;
+  z-index: 3;
+  display: grid;
+  place-content: center;
+  width: 62px;
+  height: 62px;
+  text-align: center;
+  color: rgba(70, 78, 120, 0.6);
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  transform: rotate(-14deg);
+  pointer-events: none;
+  mix-blend-mode: multiply;
+
+  b { font: 400 13px / 1 'Bebas Neue', sans-serif; letter-spacing: 3px; }
+  i { font: 400 9px / 1.2 'Bebas Neue', sans-serif; letter-spacing: 3px; font-style: normal; }
+}
+
+.cst__era  { font: italic 600 15px 'Cormorant Garamond', serif; color: #6b4a32; }
+.cst__inc  { margin: 0; font: italic 500 14px 'Cormorant Garamond', serif; opacity: 0.8; }
+.cst__left { margin: 3px 0 0; font: 700 17px / 1 'Caveat', cursive; color: #7a4a30; }

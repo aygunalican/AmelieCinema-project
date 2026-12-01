@@ -1,0 +1,222 @@
+$f-display: 'Anton', 'Impact', sans-serif;
+$f-script: 'Kaushan Script', cursive;
+$f-body: 'Cormorant Garamond', Georgia, serif;
+$f-type: 'Special Elite', 'Courier New', monospace;
+
+$grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+// 3D qalın yazı: kölgə rəngi kartın rənginin tündü
+$ext: color-mix(in srgb, var(--accent) 32%, #000);
+
+.blog {
+  position: relative;
+  min-height: 100vh;
+  padding: 140px 24px 100px;
+  color: var(--page-text);
+  &::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 6;
+    pointer-events: none;
+    background-image: $grain;
+    background-size: 220px 220px;
+    opacity: 0.1;
+    mix-blend-mode: screen;
+  }
+
+  &__header {
+    text-align: center;
+    margin-bottom: 70px;
+  }
+
+   &__eyebrow {
+    font-family: $f-script;
+    font-size: 1.5rem;
+    color: var(--page-eyebrow);
+    margin-bottom: 8px;
+  }
+
+  &__title {
+    font-family: $f-display;
+    text-transform: uppercase;
+    line-height: 0.95;
+    font-size: clamp(3.4rem, 9vw, 7rem);
+    color: var(--page-title);
+    text-shadow: 4px 4px 0 var(--page-title-shadow);
+
+    span { display: block; }
+  }
+
+  &__lead {
+    max-width: 540px;
+    margin: 22px auto 0;
+    font-family: $f-body;
+    font-style: italic;
+    font-weight: 600;
+    font-size: 1.35rem;
+    color: var(--page-text);
+    opacity: 0.85;
+  }
+
+  &__grid {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 50px 40px;
+  }
+}
+
+// ---------- Bilet kartı: yuxarıda yazı, aşağıda şəkil ----------
+.bcard {
+  --notch: 15px;
+  --top: 236px; // yazı hissəsinin hündürlüyü (kəsiklər bu xəttdədir)
+  display: block;
+  width: 100%;
+  text-decoration: none;
+  transform: rotate(var(--tilt));
+  transition: transform 0.35s ease, filter 0.35s ease;
+  filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.6));
+
+  &:hover {
+    transform: rotate(0) scale(1.03) translateY(-6px);
+    filter: drop-shadow(0 22px 34px rgba(255, 170, 40, 0.28));
+    z-index: 2;
+  }
+
+  &__ticket {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    background: var(--accent);
+    // yanlarda, yazı ilə şəkil arasında yarımdairə kəsiklər
+    -webkit-mask:
+      radial-gradient(circle var(--notch) at 0 var(--top), #0000 97%, #000),
+      radial-gradient(circle var(--notch) at 100% var(--top), #0000 97%, #000);
+    -webkit-mask-composite: source-in;
+    mask:
+      radial-gradient(circle var(--notch) at 0 var(--top), #0000 97%, #000),
+      radial-gradient(circle var(--notch) at 100% var(--top), #0000 97%, #000);
+    mask-composite: intersect;
+
+    // köhnə kağız grain
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background-image: $grain;
+      background-size: 160px 160px;
+      mix-blend-mode: multiply;
+      opacity: 0.35;
+    }
+
+    // bilet qırağı: nöqtəli xətt
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      z-index: 3;
+      pointer-events: none;
+      border: 1.5px dashed color-mix(in srgb, var(--ink) 55%, transparent);
+      border-radius: 14px;
+    }
+  }
+
+  &__top {
+    display: flex;
+    flex-direction: column;
+    height: var(--top);
+    padding: 24px 30px 20px;
+    color: var(--ink);
+  }
+
+  &__month {
+    font-family: $f-script;
+    font-size: 1.45rem;
+    line-height: 1;
+    text-shadow: 2px 2px 0 $ext;
+  }
+
+  &__headline {
+    font-family: $f-display;
+    font-weight: 400;
+    text-transform: uppercase;
+    font-size: clamp(2.2rem, 3.4vw, 3rem);
+    line-height: 1;
+    letter-spacing: 2px;
+    margin: 4px 0 8px;
+    word-break: break-word;
+    // 3D: qalın, pilləli kölgə
+    text-shadow:
+      1px 1px 0 $ext, 2px 2px 0 $ext, 3px 3px 0 $ext,
+      4px 4px 0 $ext, 5px 5px 0 $ext,
+      7px 9px 10px rgba(0, 0, 0, 0.5);
+  }
+
+  &__excerpt {
+    font-family: $f-body;
+    font-style: italic;
+    font-weight: 600;
+    font-size: 1.12rem;
+    line-height: 1.3;
+    margin-bottom: 10px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-shadow: 1px 1px 0 $ext;
+  }
+
+  &__meta {
+    margin-top: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding: 7px 10px;
+    border-top: 1px solid color-mix(in srgb, var(--ink) 40%, transparent);
+    font-family: $f-type;
+
+    small {
+      display: block;
+      font-size: 0.5rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      opacity: 0.75;
+    }
+
+    b { font-size: 0.66rem; font-weight: 400; }
+  }
+
+  // vintage duotone: rəngli fon + qara-ağ şəkil
+  &__photo {
+    height: 230px;
+    background: var(--accent);
+    border-top: 2px dashed color-mix(in srgb, var(--ink) 55%, transparent);
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      object-fit: cover;
+      object-position: center 22%;
+      filter: grayscale(1) contrast(1.15) brightness(1.45) sepia(0.2);
+      mix-blend-mode: multiply;
+      transition: transform 0.5s ease;
+    }
+  }
+
+  &:hover &__photo img { transform: scale(1.06); }
+}
+
+@media (max-width: 900px) {
+  .blog__grid { grid-template-columns: 1fr; max-width: 560px; }
+}
+
+@media (max-width: 520px) {
+  .bcard { --top: 250px; transform: none; }
+  .bcard__top { padding: 20px 22px 16px; }
+}

@@ -1,0 +1,40 @@
+.clap-fab {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  width: 120px;
+  height: 120px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  z-index: 9999;
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.75));
+  transition: transform 0.15s ease;
+
+  &:hover {
+    transform: scale(1.1);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+
+  &.clapping .clap-top {
+    animation: clap-hit 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+}
+
+.clap-top {
+  transform-origin: 8px 31px;
+  transition: transform 0.18s ease;
+}
+
+@keyframes clap-hit {
+  0%   { transform: rotate(0deg); }
+  25%  { transform: rotate(-40deg); }
+  50%  { transform: rotate(10deg); }
+  70%  { transform: rotate(-18deg); }
+  88%  { transform: rotate(4deg); }
+  100% { transform: rotate(0deg); }
+}

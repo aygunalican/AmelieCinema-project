@@ -1,0 +1,351 @@
+$lamp: #f4f1e8;
+$ink: #15120f;
+$red: #c9261d;
+
+// Arxa fon Backdrop.tsx-dəndir (variant: tiles). Burada fon yoxdur.
+.dash {
+  position: relative;
+  min-height: 100vh;
+  padding: 140px clamp(14px, 3vw, 48px) 90px;
+  color: $ink;
+
+  &__in {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    align-items: start;
+    gap: 30px;
+    max-width: 1320px;
+    margin: 0 auto;
+
+    @media (max-width: 900px) { grid-template-columns: 1fr; }
+  }
+  &__main { display: flex; flex-direction: column; gap: 26px; min-width: 0; }
+}
+
+// işıqlı tabela qutusu
+.lamp {
+  position: relative;
+  background: linear-gradient(180deg, #fbf9f2, $lamp);
+  box-shadow:
+    0 0 0 10px #0d0c0b,
+    0 0 0 12px #2c2823,
+    0 0 60px rgba(255, 232, 180, 0.35),
+    0 24px 40px rgba(0, 0, 0, 0.7);
+}
+
+// yan menyu: proqram lövhəsi
+.dash__nav {
+  position: sticky;
+  top: 130px;
+
+  @media (max-width: 900px) { position: static; }
+
+  h2 {
+    margin: 0;
+    padding: 16px 12px 12px;
+    text-align: center;
+    font: 400 26px 'Bebas Neue', sans-serif;
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    border-bottom: 3px solid $ink;
+  }
+
+  button {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    align-items: center;
+    width: 100%;
+    height: 50px;
+    padding: 0 14px;
+    text-align: left;
+    cursor: pointer;
+    color: $ink;
+    background: transparent;
+    border: 0;
+    border-bottom: 3px solid $ink;
+    transition: background 0.2s, color 0.2s;
+
+    i { font: 400 22px 'Bebas Neue', sans-serif; font-style: normal; color: $red; }
+    span { font: 400 22px 'Bebas Neue', sans-serif; letter-spacing: 5px; text-transform: uppercase; }
+
+    &:hover { background: rgba(0, 0, 0, 0.07); }
+    &.is-on { background: $ink; color: $lamp; i { color: #ff6a5e; } }
+    &:last-child { border-bottom: 0; }
+  }
+}
+
+// böyük tabela
+.dash__sign {
+  padding: 20px 24px 16px;
+  text-align: center;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 58px, rgba(0, 0, 0, 0.8) 58px 61px),
+    linear-gradient(180deg, #fbf9f2, $lamp);
+
+  h1 {
+    margin: 0;
+    font: 400 clamp(54px, 9vw, 120px) / 0.95 'Bebas Neue', sans-serif;
+    letter-spacing: 12px;
+    text-transform: uppercase;
+    color: $ink;
+  }
+  p { margin: 6px 0 0; font: italic 600 20px 'Cormorant Garamond', serif; opacity: 0.7; }
+}
+
+// proqram lövhəsi
+.dash__board {
+  padding-bottom: 6px;
+
+  h2 {
+    margin: 0;
+    padding: 22px 16px 4px;
+    text-align: center;
+    font: 400 clamp(28px, 3.4vw, 40px) 'Bebas Neue', sans-serif;
+    letter-spacing: 9px;
+    text-transform: uppercase;
+  }
+  h3 {
+    margin: 0;
+    padding: 18px 16px 8px;
+    font: 400 22px 'Bebas Neue', sans-serif;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    border-bottom: 3px solid $ink;
+  }
+}
+.dash__date {
+  margin: 0;
+  padding-bottom: 14px;
+  text-align: center;
+  font: italic 600 18px 'Cormorant Garamond', serif;
+  opacity: 0.65;
+  border-bottom: 3px solid $ink;
+}
+
+.dash__stat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+  padding: 0 18px;
+  border-bottom: 3px solid $ink;
+
+  span { font: 400 24px 'Bebas Neue', sans-serif; letter-spacing: 6px; text-transform: uppercase; }
+  b { font: 400 36px 'Bebas Neue', sans-serif; color: $red; }
+}
+
+.dash__row {
+  display: grid;
+  align-items: center;
+  gap: 14px;
+  min-height: 58px;
+  padding: 6px 16px;
+  border-bottom: 3px solid $ink;
+  transition: background 0.2s;
+
+  &.is-editing { background: rgba(201, 38, 29, 0.08); }
+  @media (max-width: 720px) { gap: 8px; padding: 6px 8px; }
+
+  input,
+  select {
+    width: 100%;
+    min-width: 0;
+    height: 36px;
+    padding: 0 8px;
+    font: 700 17px 'Cormorant Garamond', serif;
+    color: $ink;
+    background: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.35);
+    outline: 0;
+    &:focus { border-color: $red; }
+  }
+}
+
+.dash__lead {
+  font: 400 28px 'Bebas Neue', sans-serif;
+  color: $red;
+  input { font: 400 22px 'Bebas Neue', sans-serif; color: $red; }
+}
+
+// oxuma rejimində mətn
+.dash__ro { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dash__cell { min-width: 0; font: 700 18px 'Cormorant Garamond', serif; }
+
+// başlıq: lövhə hərfləri kimi
+.dash__title {
+  min-width: 0;
+  font: 400 24px 'Bebas Neue', sans-serif;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+
+  input { height: 38px; font: 400 22px 'Bebas Neue', sans-serif; letter-spacing: 4px; text-transform: uppercase; }
+}
+.dash__hall { font: italic 600 18px 'Cormorant Garamond', serif; opacity: 0.7; }
+
+.dash__chk {
+  height: 34px;
+  padding: 0 12px;
+  font: 400 16px 'Bebas Neue', sans-serif;
+  letter-spacing: 3px;
+  cursor: pointer;
+  color: $red;
+  background: transparent;
+  border: 1px solid $red;
+  &.is-on { color: $lamp; background: $ink; border-color: $ink; }
+}
+
+// sətir əməliyyatları: qələm, kopyala, zibil qutusu
+.dash__acts { display: flex; justify-content: flex-end; gap: 6px; }
+
+.dash__ico {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 36px;
+  padding: 0;
+  color: $ink;
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid rgba(0, 0, 0, 0.4);
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+
+  svg { width: 18px; height: 18px; }
+  &:hover { color: $lamp; background: $ink; border-color: $ink; }
+
+  &--ok { color: $lamp; background: $ink; border-color: $ink; &:hover { background: #1f6b34; border-color: #1f6b34; } }
+  &--del { color: $red; border-color: rgba(201, 38, 29, 0.5); &:hover { color: $lamp; background: $red; border-color: $red; } }
+}
+
+// əlavə etmə sətri
+.dash__add {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 14px 16px;
+  border-bottom: 3px solid $ink;
+
+  input,
+  select {
+    flex: 1 1 130px;
+    min-width: 0;
+    height: 38px;
+    padding: 0 10px;
+    font: 700 17px 'Cormorant Garamond', serif;
+    color: $ink;
+    background: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.35);
+    outline: 0;
+    &:focus { border-color: $red; }
+  }
+  input:first-child { flex: 2 1 220px; }
+
+  button {
+    height: 38px;
+    padding: 0 26px;
+    font: 400 19px 'Bebas Neue', sans-serif;
+    letter-spacing: 4px;
+    color: $lamp;
+    cursor: pointer;
+    background: $ink;
+    border: 0;
+    &:hover { background: $red; }
+  }
+}
+
+.dash__empty { margin: 0; padding: 30px; text-align: center; font: 400 24px 'Bebas Neue', sans-serif; letter-spacing: 6px; opacity: 0.55; }
+// ─── Supabase versiyası üçün əlavələr ───
+.dash__day {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px 14px;
+  border-bottom: 3px solid $ink;
+
+  input {
+    height: 38px;
+    padding: 0 10px;
+    font: 700 18px 'Cormorant Garamond', serif;
+    color: $ink;
+    background: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.35);
+    outline: 0;
+    &:focus { border-color: $red; }
+  }
+  button {
+    width: 38px;
+    height: 38px;
+    font: 400 24px/1 'Bebas Neue', sans-serif;
+    color: $lamp;
+    cursor: pointer;
+    background: $ink;
+    border: 0;
+    &:hover { background: $red; }
+  }
+}
+
+// redaktə zamanı sətrin altında açılan əlavə sahələr
+.dash__more {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px 14px;
+  padding: 12px 16px 16px;
+  border-bottom: 3px solid $ink;
+  background: rgba(201, 38, 29, 0.05);
+
+  label { display: flex; flex-direction: column; gap: 4px; min-width: 0; &.is-wide { grid-column: 1 / -1; } }
+  span { font: 400 15px 'Bebas Neue', sans-serif; letter-spacing: 4px; text-transform: uppercase; opacity: 0.7; }
+  input,
+  select {
+    width: 100%;
+    min-width: 0;
+    height: 36px;
+    padding: 0 8px;
+    font: 700 17px 'Cormorant Garamond', serif;
+    color: $ink;
+    background: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.35);
+    outline: 0;
+    &:focus { border-color: $red; }
+  }
+}
+
+.dash__row textarea,
+.dash__more textarea,
+.dash__adv textarea {
+  width: 100%;
+  padding: 8px;
+  font: 700 17px 'Cormorant Garamond', serif;
+  color: $ink;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.35);
+  outline: 0;
+  resize: vertical;
+  &:focus { border-color: $red; }
+}
+
+// əlavə etmə formasında "More fields"
+.dash__adv {
+  flex: 1 1 100%;
+
+  summary {
+    cursor: pointer;
+    font: 400 17px 'Bebas Neue', sans-serif;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: $red;
+  }
+  > div {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px 14px;
+    margin-top: 10px;
+
+    label { display: flex; flex-direction: column; gap: 4px; min-width: 0; &.is-wide { grid-column: 1 / -1; } }
+    span { font: 400 15px 'Bebas Neue', sans-serif; letter-spacing: 4px; text-transform: uppercase; opacity: 0.7; }
+    input,
+    select { width: 100%; flex: none; }
+  }
+}
+
+.dash__err { color: $red; opacity: 1; small { font: italic 600 16px 'Cormorant Garamond', serif; letter-spacing: 0; } }

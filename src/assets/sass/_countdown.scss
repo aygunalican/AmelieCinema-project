@@ -1,0 +1,54 @@
+$g: #E8B923;
+
+.leader {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: radial-gradient(circle, #1a1410 0%, #050403 80%);
+}
+
+.leader-ring {
+  position: absolute;
+  width: min(62vmin, 440px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 3px solid rgba($g, 0.8);
+  overflow: hidden;
+}
+
+.leader-sweep {
+  position: absolute;
+  inset: 0;
+  background: conic-gradient(rgba($g, 0.4) 0 90deg, transparent 90deg);
+  animation: leader-sweep 1s linear;
+}
+
+.leader-cross {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(rgba($g, 0.55), rgba($g, 0.55)) center / 100% 2px no-repeat,
+    linear-gradient(rgba($g, 0.55), rgba($g, 0.55)) center / 2px 100% no-repeat;
+}
+
+.leader-num {
+  position: relative;
+  font-family: "Bebas Neue", sans-serif;
+  color: $g;
+  font-size: min(36vmin, 260px);
+  animation: leader-pop 1s ease-out;
+}
+
+@keyframes leader-sweep { to { transform: rotate(360deg); } }
+
+@keyframes leader-pop {
+  0%   { transform: scale(1.3); opacity: 0; }
+  15%  { opacity: 1; }
+  25%  { opacity: 0.75; }
+  35%  { opacity: 1; }
+  100% { transform: scale(0.95); opacity: 1; }
+}

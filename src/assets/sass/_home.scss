@@ -1,0 +1,19 @@
+.home {
+  background: #050505;
+
+  .movies {
+    padding: 100px 60px;
+
+    .title {
+      color: white;
+      font-size: 50px;
+      margin-bottom: 50px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 30px;
+    }
+  }
+}

@@ -1,0 +1,267 @@
+// Çərçivə səhifənin kənarlarına tam yapışır. Tək qat: çərçivə + içində ekran.
+.tv {
+  position: relative;
+  z-index: 1;
+  padding: 0;
+  background: transparent;
+}
+
+.tv__set {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  padding: clamp(8px, 1vw, 14px) clamp(8px, 1vw, 14px) 0;
+  background:
+    radial-gradient(ellipse 18% 30% at 0% 0%, rgba(255, 255, 255, 0.1), transparent 70%),
+    radial-gradient(ellipse 18% 30% at 100% 0%, rgba(255, 255, 255, 0.08), transparent 70%),
+    repeating-linear-gradient(103deg, transparent 0 140px, rgba(255, 255, 255, 0.025) 140px 141px, transparent 141px 310px),
+    linear-gradient(180deg, #131211 0%, #090909 45%, #030303 100%);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -3px 4px rgba(0, 0, 0, 0.95),
+    0 30px 50px rgba(0, 0, 0, 0.85);
+
+  // çərçivənin dəni
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--grain-dark), var(--grain-light);
+    opacity: 0.7;
+    pointer-events: none;
+  }
+}
+
+// əlavə qat yoxdur: bezel görünmür, ekranı sadəcə saxlayır
+.tv__bezel {
+  position: relative;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.tv__screen {
+  position: relative;
+  height: min(860px, max(320px, calc(100vh - 150px)));
+  overflow: hidden;
+  background: #000;
+  border-radius: 6px;
+  box-shadow: inset 0 0 90px rgba(0, 0, 0, 0.9), 0 0 0 2px #000, 0 1px 0 2px rgba(255, 255, 255, 0.08);
+
+  video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: contrast(1.06) saturate(0.9) sepia(0.12);
+  }
+
+  // şüşə əksi + dən
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0.45;
+    background:
+      linear-gradient(115deg, rgba(255, 255, 255, 0.22) 0%, transparent 30%),
+      var(--grain-light),
+      var(--grain-dark);
+  }
+  // xətlər, künc qaralması, titrəmə
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+      linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.05) 50%, transparent 100%) 0 0 / 100% 22% no-repeat,
+      repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.16) 0 1px, transparent 1px 3px),
+      radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.7));
+    animation: tvRoll 7s linear infinite, tvFlicker 0.18s steps(2) infinite;
+  }
+}
+
+@keyframes tvRoll {
+  from { background-position: 0 -30%, 0 0, 0 0; }
+  to   { background-position: 0 130%, 0 0, 0 0; }
+}
+@keyframes tvFlicker {
+  0%   { opacity: 0.96; }
+  100% { opacity: 1; }
+}
+
+.tv__panel {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  padding: 14px clamp(4px, 1vw, 14px) 16px;
+}
+
+.tv__slot {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: 2.5%;
+  padding: 12px 14px 16px;
+  perspective: 900px;
+  background: #010101;
+  border-radius: 3px;
+  box-shadow: inset 0 8px 16px rgba(0, 0, 0, 0.95), 0 1px 0 rgba(255, 255, 255, 0.08);
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 24%;
+    z-index: 3;
+    pointer-events: none;
+    border-radius: 3px 3px 0 0;
+    background: linear-gradient(#000, transparent);
+  }
+}
+
+.tape {
+  position: relative;
+  flex: 0 1 31%;
+  max-width: 300px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transform-origin: 50% 100%;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.7)) brightness(0.8);
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.3s;
+
+  img { display: block; width: 100%; pointer-events: none; }
+
+  span {
+    position: absolute;
+    left: 22%;
+    right: 20%;
+    top: 0;
+    bottom: 0;
+    display: grid;
+    place-items: center;
+    font: 700 clamp(14px, 1.7vw, 24px) / 1 'Caveat', cursive;
+    white-space: nowrap;
+    color: #1c2a55;
+    transform: rotate(-2deg);
+    pointer-events: none;
+  }
+
+  &:hover {
+    transform: translateY(6%) translateZ(30px);
+    filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.7)) brightness(1);
+  }
+
+  &.is-out {
+    z-index: 4;
+    transform: translateY(24%) translateZ(80px) rotateX(-12deg) scale(1.08);
+    filter: drop-shadow(0 16px 12px rgba(0, 0, 0, 0.75)) brightness(1.1);
+  }
+}
+
+.tv__controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 4px;
+}
+
+.tv__input {
+  flex: 1;
+  min-width: 0;
+  height: 42px;
+  padding: 0 16px;
+  font: 400 20px 'Bebas Neue', sans-serif;
+  letter-spacing: 3px;
+  color: var(--cream, #f5edd6);
+  caret-color: #ffb347;
+  background: linear-gradient(#020202, #0a0a0a);
+  border: 0;
+  border-radius: 3px;
+  outline: 0;
+  box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.95), 0 0 0 2px #020202, 0 1px 0 2px rgba(255, 255, 255, 0.08);
+
+  &::placeholder { color: rgba(245, 237, 214, 0.35); }
+  &:focus { box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.95), 0 0 0 2px #020202, 0 0 0 3px rgba(255, 170, 60, 0.55); }
+}
+
+.tv__led {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #3a1210;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.2), 0 0 0 2px #020202;
+  transition: background 0.2s, box-shadow 0.2s;
+
+  &.is-on { background: #ff3b30; box-shadow: 0 0 8px #ff3b30, 0 0 0 2px #020202; }
+}
+
+.tv__knob {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  color: #1f1f1f;
+  background: conic-gradient(from 210deg, #f6f6f6, #8d8d8d, #ebebeb, #707070, #f2f2f2, #9a9a9a, #f6f6f6);
+  box-shadow:
+    0 0 0 3px #0b0b0b,
+    0 0 0 4px #3a3a3a,
+    0 6px 10px rgba(0, 0, 0, 0.7),
+    inset 0 2px 2px rgba(255, 255, 255, 0.85),
+    inset 0 -3px 5px rgba(0, 0, 0, 0.5);
+  transition: transform 0.12s, box-shadow 0.12s, filter 0.12s;
+
+  svg { width: 52%; height: 52%; }
+  &:hover { filter: brightness(1.08); }
+  &:active {
+    transform: translateY(2px);
+    box-shadow: 0 0 0 3px #0b0b0b, 0 0 0 4px #3a3a3a, 0 2px 4px rgba(0, 0, 0, 0.7), inset 0 2px 5px rgba(0, 0, 0, 0.5);
+  }
+}
+
+.tv__shelf { display: none; }
+
+@media (max-width: 700px) {
+  .tv__screen { height: 260px; }
+  .tape span { font-size: 12px; }
+  .tv__knob { width: 36px; height: 36px; }
+  .tv__input { font-size: 16px; letter-spacing: 2px; }
+}
+
+html[data-theme="light"] {
+  .tv__set {
+    background:
+      radial-gradient(ellipse 18% 30% at 0% 0%, rgba(255, 255, 255, 0.65), transparent 70%),
+      radial-gradient(ellipse 18% 30% at 100% 0%, rgba(255, 255, 255, 0.5), transparent 70%),
+      repeating-linear-gradient(103deg, transparent 0 140px, rgba(120, 90, 40, 0.07) 140px 141px, transparent 141px 310px),
+      linear-gradient(180deg, #eadfc6 0%, #d9c9a7 45%, #c5b38d 100%);
+    box-shadow:
+      inset 0 2px 0 rgba(255, 255, 255, 0.8),
+      inset 0 -3px 4px rgba(90, 60, 20, 0.35),
+      0 24px 40px rgba(60, 40, 10, 0.35);
+
+    &::before {
+      opacity: 0.25;
+      mix-blend-mode: multiply;
+    }
+  }
+
+  .tv__screen {
+    box-shadow: inset 0 0 90px rgba(0, 0, 0, 0.9), 0 0 0 2px #2a2118, 0 1px 0 2px rgba(255, 255, 255, 0.5);
+  }
+
+  .tv__slot {
+    box-shadow: inset 0 8px 16px rgba(0, 0, 0, 0.95), 0 1px 0 rgba(255, 255, 255, 0.6);
+  }
+}

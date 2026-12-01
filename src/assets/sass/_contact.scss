@@ -1,0 +1,246 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=Cormorant+Garamond:wght@700&display=swap");
+
+$paper: #eadfc3; // köhnə kağız rəngi
+$ink: #0c0c0c;
+
+.contact {
+  --hdr: 128px; // header üçün yuxarıdan boşluq
+
+  position: relative;
+  box-sizing: border-box;
+  height: 100vh;
+  overflow: hidden;
+  padding-top: var(--hdr);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+}
+
+.contact-body {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1180px;
+  padding: 0 clamp(16px, 3vw, 40px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(24px, 5vw, 70px);
+}
+
+// ─── bilet ────────────────
+.ticket {
+  display: grid;
+  grid-template-columns: 0.95fr 2.3fr 0.55fr;
+  width: min(720px, 100%);
+  height: clamp(250px, 44vh, 350px);
+  transform: rotate(-3deg);
+  background: $paper;
+  color: $ink;
+  font-family: "Inter Tight", sans-serif;
+  border-radius: 4px;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.7);
+  overflow: hidden;
+}
+
+.t-stub {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 18px;
+  padding: 9% 6%;
+  border-right: 2px dashed rgba(0, 0, 0, 0.45);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+}
+.t-admit {
+  font-size: clamp(16px, 2.3vw, 26px);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.t-gen {
+  font-size: clamp(14px, 2vw, 22px);
+}
+
+.t-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding: 4%;
+}
+
+.t-title {
+  margin: 0 0 6px;
+  font-weight: 800;
+  font-size: clamp(30px, 5.4vh, 54px);
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+}
+
+.t-fields {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.field {
+  border-bottom: 1.5px solid rgba(0, 0, 0, 0.25);
+  padding-top: 4px;
+
+  label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(0, 0, 0, 0.55);
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    padding: 2px 0 5px;
+    background: transparent;
+    border: none;
+    outline: none;
+    resize: none;
+    font-family: "Inter Tight", sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: -0.02em;
+    color: $ink;
+    caret-color: #c4161c;
+
+    &::placeholder {
+      color: rgba(0, 0, 0, 0.35);
+      font-weight: 500;
+    }
+  }
+
+  &:focus-within {
+    border-bottom-color: $ink;
+    label { color: #c4161c; }
+  }
+}
+
+.field--grow {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  textarea { flex: 1; min-height: 0; }
+}
+
+.submit-btn {
+  margin-top: 8px;
+  align-self: flex-start;
+  padding: 8px 22px;
+  font-family: "Inter Tight", sans-serif;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #fbf0d4;
+  background: #c4161c;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s;
+
+  &:hover { transform: translateY(-2px); background: #a3141a; }
+  &:disabled { opacity: 0.6; cursor: wait; }
+  &.sent { background: #1f6b2c; }
+  &.error { background: #6b0f13; }
+}
+
+// barkod (yumşaldılmış)
+.t-barcode {
+  border-left: 2px dashed rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  i {
+    display: block;
+    width: 46%;
+    height: 78%;
+    opacity: 0.8;
+    background: repeating-linear-gradient(
+      to bottom,
+      $ink 0 4px, transparent 4px 10px,
+      $ink 10px 12px, transparent 12px 20px
+    );
+  }
+}
+
+// ─── disk (dial.png) ────────────────
+.dial {
+  // Şəkil dairəyə oturmursa bu 3 dəyəri dəyiş
+  --zoom: 112%;
+  --ox: -6.4%;
+  --oy: -11.8%;
+
+  --d: clamp(190px, 40vh, 320px);
+  position: relative;
+  width: var(--d);
+  height: var(--d);
+  flex-shrink: 0;
+  filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.75));
+}
+
+.dial-plate {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  will-change: transform;
+}
+
+.dial-img {
+  position: absolute;
+  width: var(--zoom);
+  left: var(--ox);
+  top: var(--oy);
+  max-width: none;
+  user-select: none;
+  pointer-events: none;
+}
+
+// ortadakı sabit kart
+.dial-center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 50%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #2c0f0c;
+  background: radial-gradient(circle at 40% 35%, #fcf5de, #e9d8ad);
+  box-shadow: inset 0 0 0 3px #b79a5a, inset 0 4px 10px rgba(0, 0, 0, 0.25), 0 0 0 5px #8e7438;
+
+  span {
+    font-size: calc(var(--d) * 0.055);
+    line-height: 1.25;
+    letter-spacing: 0.1em;
+    padding-left: 0.1em;
+  }
+}
+
+@media (max-width: 900px) {
+  .contact-body { flex-direction: column-reverse; gap: 18px; }
+  .dial { --d: clamp(130px, 22vh, 200px); }
+  .ticket { height: clamp(250px, 50vh, 340px); }
+}

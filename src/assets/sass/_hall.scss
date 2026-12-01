@@ -1,0 +1,185 @@
+$cream: #f5edd6;
+$ink: #15120f;
+$gold: #d6b25a;
+$amber: #ffb627;
+
+.hall {
+  position: relative;
+  min-width: 0;
+  container-type: inline-size;
+  padding: 14px 0 0;
+  font-family: 'Bebas Neue', sans-serif;
+  color: $cream;
+  user-select: none;
+
+  // ekrandan düşən işıq şüası
+  &::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 30px;
+    width: 78%;
+    height: 92%;
+    transform: translateX(-50%);
+    pointer-events: none;
+    background: linear-gradient(rgba(255, 244, 225, 0.22), transparent 78%);
+    clip-path: polygon(24% 0, 76% 0, 100% 100%, 0 100%);
+  }
+
+  > * {
+    position: relative;
+    z-index: 1;
+    --s: clamp(14px, 2.2vw, 30px);
+  }
+  @supports (container-type: inline-size) {
+    > * { --s: clamp(14px, calc((100cqw - 74px) / 17.6), 34px); }
+  }
+
+  // ekran: parlayır, aşağısı bir az dar (perspektiv), içində filmin şəkli
+  &__screen {
+    position: relative;
+    width: 56%;
+    aspect-ratio: 3.4 / 1;
+    margin: 0 auto 44px;
+    filter: drop-shadow(0 0 28px rgba(255, 255, 255, 0.6));
+
+    span {
+      position: absolute;
+      inset: 0;
+      background: #fff;
+      clip-path: polygon(0 0, 100% 0, 96.5% 100%, 3.5% 100%);
+
+      &::before {
+        content: '';
+        position: absolute;
+        inset: 3px;
+        background: var(--poster, linear-gradient(#bdb7ae, #8a857e)) center 22% / cover;
+        clip-path: polygon(0 0, 100% 0, 96.7% 100%, 3.3% 100%);
+        filter: saturate(0.95) contrast(1.05);
+      }
+    }
+  }
+
+  &__rows { display: grid; gap: calc(var(--s) * 0.4); }
+
+  // hərf solda eyni xəttdə, kreslolar mərkəzdə
+  &__row {
+    display: grid;
+    grid-template-columns: 26px 1fr;
+    align-items: center;
+    padding-right: 26px;
+  }
+  &__lbl {
+    width: 20px;
+    height: 20px;
+    display: grid;
+    place-items: center;
+    font: 400 12px 'Bebas Neue', sans-serif;
+    letter-spacing: 0;
+    color: rgba($cream, 0.75);
+    border: 1px solid rgba($cream, 0.4);
+  }
+  &__seats { display: flex; justify-content: center; gap: calc(var(--s) * 0.24); }
+
+  // kreslo: arxa + qolçaqlar
+  &__seat {
+    position: relative;
+    isolation: isolate;
+    flex: none;
+    width: var(--s);
+    height: var(--s);
+    padding: 0;
+    border: 0;
+    border-radius: 40% 40% 12% 12% / 34% 34% 12% 12%;
+    background: linear-gradient(#f0ece4, #bdb7ad);
+    color: $ink;
+    font: inherit;
+    font-size: calc(var(--s) * 0.44);
+    line-height: 1;
+    cursor: pointer;
+    transition: transform 0.12s, filter 0.12s, box-shadow 0.12s;
+
+    &::before {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      left: -10%;
+      right: -10%;
+      top: 42%;
+      bottom: -5%;
+      border-radius: 4px;
+      background: inherit;
+      filter: brightness(0.78);
+    }
+
+    &.has-aisle { margin-right: calc(var(--s) * 0.7); }
+
+    &--premium { background: linear-gradient(#cf3140, #7d0f1d); color: $cream; }
+    &--vip { background: linear-gradient(#ecd28a, #a98a34); color: $ink; }
+
+    &:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.12); }
+
+    &.is-sel {
+      background: linear-gradient(#ffd47a, #ff9d0a);
+      color: $ink;
+      box-shadow: 0 0 18px rgba($amber, 0.95);
+    }
+    &.is-held {
+      background: repeating-linear-gradient(45deg, #8c1d28 0 4px, #1a0507 4px 8px);
+      color: $amber;
+      cursor: not-allowed;
+    }
+    &.is-taken {
+      background: #4b4a49;
+      color: transparent;
+      cursor: not-allowed;
+      &::before { background: #3a3938; filter: none; }
+    }
+  }
+
+  // aşağı: xətt, SCREEN yazısı, rənglərin izahı
+  &__foot {
+    margin-top: 30px;
+    padding-top: 18px;
+    border-top: 1px solid rgba($cream, 0.25);
+  }
+  &__scr {
+    margin: 0 0 12px;
+    font-size: 17px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba($cream, 0.85);
+  }
+  &__tag {
+    display: inline-block;
+    margin-right: 8px;
+    padding: 1px 8px;
+    color: $ink;
+    background: #fff;
+  }
+  &__keys {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    font-size: 15px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba($cream, 0.8);
+
+    li { display: flex; align-items: center; gap: 7px; }
+  }
+  &__sq {
+    width: 14px;
+    height: 14px;
+    background: #ece7de;
+
+    &--premium { background: #cf3140; }
+    &--vip { background: #d6b25a; }
+    &--sel { background: $amber; box-shadow: 0 0 8px rgba($amber, 0.9); }
+    &--held { background: repeating-linear-gradient(45deg, #8c1d28 0 3px, #1a0507 3px 6px); }
+    &--taken { background: #4b4a49; }
+  }
+}
